@@ -142,7 +142,7 @@
       res.innerHTML='<p class="big">'+ord(pr)+' percentile</p><p style="margin:0">'+ftin(cm)+' at age '+age+'. '+msg+'</p>'+
         '<div class="bar"><span class="dot" style="left:'+Math.max(2,Math.min(98,p))+'%"></span></div>'+change+
         '<div class="prev" style="border-style:solid;background:#fff"><b>This is his percentile only.</b> The free Growth Summary adds his family-height range from both parents’ heights, what his number means for his age, and what to track and ask at his next pediatrician visit. His age and height are already filled in; enter your email at the end to get it.</div>'+
-        '<a class="btn" data-tgpe="gc2" href="/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'">Get his full Growth Summary</a>'+
+        '<a class="btn" data-tgpe="gc2" href="/preview/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'">Get his full Growth Summary</a>'+
         links+'<div style="margin-top:.4rem">'+reminderHtml()+'</div>'+
         '<p class="small">One measurement is a snapshot. The trend over 6 to 12 months tells you far more. Based on CDC growth charts. Not medical advice.</p>';
       res.classList.add('on'); wireReminder(res);
