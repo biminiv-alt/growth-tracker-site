@@ -100,7 +100,7 @@
     if(!anchor) return;
 
     var prev=load(), pa=pageAge();
-    var opts='<option value="">Age</option>'; for(var a=8;a<=18;a++) opts+='<option value="'+a+'">'+a+' years old</option>';
+    var opts='<option value="">Age</option>'; for(var a=8;a<=16;a++) opts+='<option value="'+a+'">'+a+' years old</option>';
     var box=el('aside',{'class':'tgpe tgpe-qc','aria-label':'Quick height check'},
       '<h3>Quick check: where is he right now?</h3>'+
       '<p>Enter his age and height. You will see his CDC percentile in one second. Nothing is sent or saved anywhere but your own browser.</p>'+
@@ -134,7 +134,6 @@
         change='<div class="prev">Since '+fmtDate(prev.t)+': '+(dIn>=0?'+':'')+dIn.toFixed(1)+' in over '+Math.round(months)+' months ('+(dIn*12/months).toFixed(1)+' in a year), percentile '+(dp===0?'steady':(dp>0?'up ':'down ')+Math.abs(dp))+'. A steady percentile is the reassuring pattern. <a href="/son-not-growing-much/">When slow growth is worth a look</a>.</div>';
       }
       var links='<ul>'+
-        '<li><a href="/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'" data-tgpe="gc">See his likely adult height range with both parents’ heights</a> (2 minutes, his numbers already filled in)</li>'+
         '<li><a href="/average-height-'+age+'-year-old-boy/">Full height chart for '+age+'-year-old boys</a></li>'+
         (q<25?'<li><a href="/articles/is-my-son-a-late-bloomer/">Is he a late bloomer? The signs to look for</a></li>':'<li><a href="/articles/how-tall-will-my-son-be/">How tall will he be? The 3 ways to estimate it</a></li>')+
         (q<3?'<li><a href="/when-to-see-pediatric-endocrinologist-growth/">When to ask about a growth specialist</a></li>':'')+
@@ -142,7 +141,8 @@
       var res=box.querySelector('.res');
       res.innerHTML='<p class="big">'+ord(pr)+' percentile</p><p style="margin:0">'+ftin(cm)+' at age '+age+'. '+msg+'</p>'+
         '<div class="bar"><span class="dot" style="left:'+Math.max(2,Math.min(98,p))+'%"></span></div>'+change+
-        '<a class="btn" data-tgpe="gc2" href="/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'">Finish his Growth Check</a>'+
+        '<div class="prev" style="border-style:solid;background:#fff"><b>This is his percentile only.</b> The free Growth Summary adds his family-height range from both parents’ heights, what his number means for his age, and what to track and ask at his next pediatrician visit. His age and height are already filled in; enter your email at the end to get it.</div>'+
+        '<a class="btn" data-tgpe="gc2" href="/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'">Get his full Growth Summary</a>'+
         links+'<div style="margin-top:.4rem">'+reminderHtml()+'</div>'+
         '<p class="small">One measurement is a snapshot. The trend over 6 to 12 months tells you far more. Based on CDC growth charts. Not medical advice.</p>';
       res.classList.add('on'); wireReminder(res);

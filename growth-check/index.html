@@ -14,17 +14,19 @@
 <meta property="og:site_name" content="The Growth Path" />
 
 <!-- Google tag (gtag.js) -->
+<script>/* tgp-ga-v2: ?tgp_test=1 turns off tracking in this browser (tgp_test=0 turns it back on); internal utm links keep the original source */(function(){try{var s=location.search,ls=window.localStorage;if(/[?&]tgp_test=1(&|$)/.test(s))ls.setItem('tgp_internal','1');if(/[?&]tgp_test=0(&|$)/.test(s))ls.removeItem('tgp_internal');if(ls.getItem('tgp_internal')==='1'){window['ga-disable-G-FLQ59P8X51']=true;window.tgpInternal=1;}}catch(e){}try{var r=document.referrer,h=location.hostname.replace(/^www\./,'');if(r&&/[?&]utm_/.test(location.search)&&r.replace(/^https?:\/\/(www\.)?/,'').split(/[\/?#]/)[0]===h){var u=new URL(location.href);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'].forEach(function(k){u.searchParams.delete(k)});window.tgpPageLocation=u.href;}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLQ59P8X51"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-FLQ59P8X51', { 'send_page_view': true });
+  gtag('config', 'G-FLQ59P8X51', window.tgpPageLocation ? {page_location: window.tgpPageLocation} : {});
 </script>
 
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(window.tgpInternal){fbq('consent','revoke');}
 fbq('init', '1284057693733197');
 fbq('track', 'PageView');
 </script>
@@ -232,9 +234,9 @@ button.secondary {
   <!-- SCREEN 1: Age -->
   <section class="screen active" id="screen1">
     <div class="eyebrow">The Growth Check · Step 1 of 5</div>
-    <p class="tgp-mgr-hook" style="max-width:640px;margin:0 auto 1.25rem;text-align:center;color:#5A6670;font-size:1rem;line-height:1.55;">A two-minute check for parents who want a clearer growth conversation. Get a CDC-based percentile, a family-context range, and what to track next.</p>
+    <p class="tgp-mgr-hook" style="max-width:640px;margin:0 auto 1.25rem;text-align:center;color:#5A6670;font-size:1rem;line-height:1.55;">Five quick questions. At the end, enter your email to see his full Growth Summary and get a copy in your inbox: his CDC percentile, his family-height range, and what to track and ask at his next pediatrician visit.</p>
     <h1>How old is your son?</h1>
-    <p class="lede">Family-context percentile is calibrated by age. Whole years is fine.</p>
+    <p class="lede">We compare him with boys the same age. Whole years is fine.</p>
     <select id="ageInput" aria-label="Son's age">
       <option value="">Select age...</option>
     </select>
@@ -278,7 +280,7 @@ button.secondary {
   <section class="screen" id="screen3">
     <div class="eyebrow">The Growth Check · Step 3 of 5</div>
     <h1>How tall is his mother?</h1>
-    <p class="lede">Family height is the single strongest signal about a boy's adult height. Approximate is fine.</p>
+    <p class="lede">Family height is the single strongest signal about a boy's adult height. Approximate is fine, or skip if you don't know.</p>
 
     <div class="unit-toggle" role="radiogroup" aria-label="Mother height unit">
       <button type="button" class="on" data-unit-mom="imperial">Feet / Inches</button>
@@ -302,6 +304,7 @@ button.secondary {
 
     <div class="error" id="err3"></div>
     <button class="primary" id="next3">Continue</button>
+    <div style="text-align:center;margin-top:0.25rem;"><button type="button" class="secondary" id="skip3">I don't know her height. Skip</button></div>
     <div style="text-align:center;margin-top:0.5rem;"><button class="secondary" data-back="2">Back</button></div>
   </section>
 
@@ -309,7 +312,7 @@ button.secondary {
   <section class="screen" id="screen4">
     <div class="eyebrow">The Growth Check · Step 4 of 5</div>
     <h1>How tall is his father?</h1>
-    <p class="lede">Same idea. Family history rounds out the picture.</p>
+    <p class="lede">Same idea. Approximate is fine, or skip if you don't know.</p>
 
     <div class="unit-toggle" role="radiogroup" aria-label="Father height unit">
       <button type="button" class="on" data-unit-dad="imperial">Feet / Inches</button>
@@ -333,18 +336,19 @@ button.secondary {
 
     <div class="error" id="err4"></div>
     <button class="primary" id="next4">Continue</button>
+    <div style="text-align:center;margin-top:0.25rem;"><button type="button" class="secondary" id="skip4">I don't know his height. Skip</button></div>
     <div style="text-align:center;margin-top:0.5rem;"><button class="secondary" data-back="3">Back</button></div>
   </section>
 
   <!-- SCREEN 5: Email -->
   <section class="screen" id="screen5">
     <div class="eyebrow">The Growth Check · Step 5 of 5</div>
-    <h1>Where should we send it?</h1>
-    <p class="lede">Your Growth Summary is ready. Enter your email to see the results and get our short, weekly note on growth in boys.</p>
+    <h1>Where should we send his Growth Summary?</h1>
+    <p class="lede">His summary is ready. Enter your email to see it now and get a copy in your inbox, plus practical emails about boys’ growth.</p>
 
     <form id="emailForm" action="https://app.kit.com/forms/9896325/subscriptions" method="post" data-sv-form="9896325" data-uid="036b3596f7" data-format="inline" data-version="5">
       <div class="input-row">
-        <input type="email" id="emailInput" name="email_address" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" />
+        <input type="email" id="emailInput" name="email_address" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" autocapitalize="off" spellcheck="false" />
       </div>
       <input type="hidden" name="fields[source]" id="sourceField" value="growth-check" />
       <input type="hidden" name="fields[son_age]" id="fieldAge" />
@@ -356,16 +360,16 @@ button.secondary {
       </div>
 
       <div class="error" id="err5"></div>
-      <button class="primary" type="submit" id="showResults">See my results</button>
+      <button class="primary" type="submit" id="showResults">Show his Growth Summary</button>
     </form>
     <div style="text-align:center;margin-top:0.5rem;"><button class="secondary" data-back="4">Back</button></div>
-    <p class="helper" style="text-align:center;margin-top:1rem;font-size:0.78rem;">We use your email to send the results and short weekly notes. Unsubscribe anytime.</p>
+    <p class="helper" style="text-align:center;margin-top:1rem;font-size:0.78rem;">We use your email to send his summary and a few practical emails about boys’ growth. Unsubscribe anytime with one click.</p>
   </section>
 
   <!-- RESULTS -->
   <section class="screen" id="results">
     <div class="eyebrow">Your Growth Summary</div>
-    <h1>Here's the family-context read.</h1>
+    <h1>Here's his Growth Summary.</h1>
 
     <div class="result-card">
       <h2 style="margin-top:0;">Right now, at age <span id="rAge"></span></h2>
@@ -379,13 +383,14 @@ button.secondary {
 
     <div class="result-card">
       <h2 style="margin-top:0;">Family-context target</h2>
-      <p class="helper" style="margin-top:0;">Based on both parents' heights, using the mid-parental height formula.</p>
-      <div class="family-context">
+      <p class="helper" style="margin-top:0;" id="rTargetHelp">Based on both parents' heights, using the mid-parental height formula.</p>
+      <div class="family-context" id="rTargetBox">
         <h3>Predicted adult height range</h3>
         <p class="target"><span id="rTargetLow"></span> — <span id="rTargetHigh"></span></p>
         <p>Midpoint: <strong><span id="rTargetMid"></span></strong></p>
         <p style="font-size:0.85rem;margin-top:0.5rem;">This is a statistical range. Real outcomes span a wider window because timing, nutrition, sleep, and genetic recombination all matter.</p>
       </div>
+      <p id="rTargetMissing" style="display:none;margin:0;">This range needs both parents’ heights. If you can find out, run the check again anytime. Until then, his percentile and its trend over time are what to watch.</p>
     </div>
 
     <div class="result-card">
@@ -417,18 +422,18 @@ button.secondary {
         <li>Bring the trend — not just today's measurement — to his next pediatrician visit.</li>
         <li>Sleep, nutrition, and physical activity influence growth. Genetics sets the ceiling.</li>
       </ul>
+      <h3>Questions to ask at his next pediatrician visit</h3>
+      <ul id="rAskList">
+        <li>Is he following his growth curve, or has he crossed percentile lines?</li>
+        <li>How much has he grown in the last year, and is that normal for his age and puberty stage?</li>
+        <li>Given both parents’ heights, is his height where you would expect?</li>
+        <li>Has puberty started, and is the timing typical for him?</li>
+      </ul>
     </div>
 
-    <!-- tgp-kit-link-v1 -->
-    <div class="result-card" id="rKitCard" style="background:#F7F4EE;">
-      <h2 style="margin-top:0;">Take this to his next pediatrician visit</h2>
-      <p style="margin:0 0 1rem;">The $49 Growth Visit Prep Kit is six printable documents that turn his growth history, your questions and your notes into something the pediatrician actually reads. Instant PDF download, 30-day money-back guarantee.</p>
-      <a href="https://thegrowthpathapp.gumroad.com/l/growth-visit-prep-kit" data-magnet="prep-kit-buy" data-src="growth-check-results" style="display:inline-block;padding:0.75rem 1.3rem;background:#1B4A3E;color:#fff;border-radius:999px;text-decoration:none;font-weight:600;">Get the Prep Kit for $49</a>
-    </div>
-    <!-- /tgp-kit-link-v1 -->
 
     <div class="reassure" style="margin-top:1.5rem;">
-      We've sent this summary to your email. Watch for it in the next few minutes.
+      <span id="rSentNote">We’ve sent a copy of this summary to your email. Watch for it in the next few minutes (check Promotions or Spam if you don’t see it).</span>
     </div>
 
     <p class="disclaimer">
@@ -489,7 +494,9 @@ const state = {
     const v = params.get(k);
     if (v) utm[k] = v;
   });
-  if (Object.keys(utm).length) {
+  var internalRef = false;
+  try { internalRef = !!document.referrer && new URL(document.referrer).hostname.replace(/^www\./,'') === location.hostname.replace(/^www\./,''); } catch(e){}
+  if (Object.keys(utm).length && !internalRef) {
     try { localStorage.setItem('tgp_utm', JSON.stringify(utm)); } catch(e){}
   }
   try {
@@ -499,12 +506,15 @@ const state = {
 })();
 
 // ---- Event tracking ----
-function track(event, params) {
+// tgp-funnel-v1: one event per funnel step per page load; signups only on Kit's confirmed response
+const sent = {};
+function track(event, params, once) {
+  if (once) { if (sent[event]) return; sent[event] = 1; }
   try { if (window.gtag) gtag('event', event, params || {}); } catch(e){}
-  try { if (window.fbq && event === 'email_capture') fbq('track', 'Lead', {content_name: 'Growth Check', content_category: 'Quiz'}); } catch(e){}
-  try { if (window.fbq && event === 'quiz_start') fbq('trackCustom', 'QuizStart'); } catch(e){}
+  try { if (window.fbq && event === 'growth_check_signup') fbq('track', 'Lead', {content_name: 'Growth Check', content_category: 'Quiz'}); } catch(e){}
+  try { if (window.fbq && event === 'growth_check_start') fbq('trackCustom', 'QuizStart'); } catch(e){}
 }
-track('quiz_start', { source: state.utm.utm_source || 'direct' });
+track('growth_check_view', {}, true);
 
 // ---- Unit conversion ----
 function ftInToCm(ft, inches) { return (ft * 12 + inches) * 2.54; }
@@ -532,11 +542,12 @@ function showScreen(n) {
     else if (stepNum === n) step.classList.add('current');
   });
   if (n !== 'results') track('quiz_step', { step: n });
+  if (n === 5) track('growth_check_email_step', { parents_known: (state.momCm ? 1 : 0) + (state.dadCm ? 1 : 0) }, true);
 }
 
 // ---- Populate age dropdown ----
 const ageSel = document.getElementById('ageInput');
-for (let age = 2; age <= 18; age++) {
+for (let age = 8; age <= 16; age++) {
   const opt = document.createElement('option');
   opt.value = age;
   opt.textContent = age + ' years old';
@@ -547,9 +558,10 @@ for (let age = 2; age <= 18; age++) {
 document.getElementById('next1').addEventListener('click', () => {
   const v = parseInt(ageSel.value, 10);
   const err = document.getElementById('err1');
-  if (!v || v < 2 || v > 18) { err.textContent = 'Please select an age.'; return; }
+  if (!v || v < 8 || v > 16) { err.textContent = 'Please select an age.'; return; }
   err.textContent = '';
   state.age = v;
+  track('growth_check_start', { age: v }, true);
   showScreen(2);
 });
 
@@ -605,6 +617,10 @@ document.getElementById('next3').addEventListener('click', () => {
   state.momCm = cm;
   showScreen(4);
 });
+document.getElementById('skip3').addEventListener('click', () => {
+  document.getElementById('err3').textContent = '';
+  state.momCm = null; track('growth_check_skip_parent', { parent: 'mother' }); showScreen(4);
+});
 
 // ---- Screen 4 ----
 document.getElementById('next4').addEventListener('click', () => {
@@ -623,6 +639,10 @@ document.getElementById('next4').addEventListener('click', () => {
   state.dadCm = cm;
   showScreen(5);
 });
+document.getElementById('skip4').addEventListener('click', () => {
+  document.getElementById('err4').textContent = '';
+  state.dadCm = null; track('growth_check_skip_parent', { parent: 'father' }); showScreen(5);
+});
 
 // ---- Back buttons ----
 document.querySelectorAll('[data-back]').forEach(btn => {
@@ -635,11 +655,12 @@ function computeResults() {
   const percentile = percentileFromLMS(state.childCm, cdc.L, cdc.M, cdc.S);
 
   // Mid-parental height for boys (cm): (father + mother + 13) / 2, ±8.5 cm
-  const mpMid = (state.dadCm + state.momCm + 13) / 2;
-  const mpLow = mpMid - 8.5;
-  const mpHigh = mpMid + 8.5;
+  const hasFamily = !!(state.dadCm && state.momCm);
+  const mpMid = hasFamily ? (state.dadCm + state.momCm + 13) / 2 : null;
+  const mpLow = hasFamily ? mpMid - 8.5 : null;
+  const mpHigh = hasFamily ? mpMid + 8.5 : null;
 
-  return { percentile, mpMid, mpLow, mpHigh };
+  return { percentile, hasFamily, mpMid, mpLow, mpHigh };
 }
 
 function interpretation(pct, mpMid) {
@@ -654,7 +675,7 @@ function interpretation(pct, mpMid) {
     meaning = `<p>Your son currently tracks around the median for boys his age. This is the most common band and generally the least eventful. The pattern to watch: whether he continues to track along the same percentile line as he grows. A boy holding his percentile is a boy growing normally, whatever that percentile is.</p>`;
   } else if (pct >= 10) {
     pctPlain = `He's on the shorter side for his age (${pctRounded}th percentile).`;
-    meaning = `<p>Your son currently tracks in the shorter band for boys his age. This is <em>not</em> automatically a red flag. Many boys stay at their percentile through childhood and reach a normal adult height. What matters more is whether he's <em>tracking</em> — staying near the same percentile line over time — versus <em>crossing</em> percentile lines downward. The mid-parental target below is often the better long-term signal.</p>`;
+    meaning = `<p>Your son currently tracks in the shorter band for boys his age. This is <em>not</em> automatically a red flag. Many boys stay at their percentile through childhood and reach a normal adult height. What matters more is whether he's <em>tracking</em> — staying near the same percentile line over time — versus <em>crossing</em> percentile lines downward. The family-height range above is often the better long-term signal.</p>`;
   } else {
     pctPlain = `He's in the shortest ${pctRounded}% for his age.`;
     meaning = `<p>Your son currently tracks in the shortest band for boys his age. This alone doesn't mean anything is wrong — some boys grow into the lower percentile and stay there normally. But this <em>is</em> the band where doctors typically recommend closer tracking. The next steps below matter more here than at any other percentile. If he's also crossing percentile lines downward, that's the signal to raise it with his pediatrician sooner rather than later.</p>`;
@@ -664,42 +685,83 @@ function interpretation(pct, mpMid) {
 }
 
 // ---- Email submit (Screen 5 → Results) ----
+// tgp-email-v2: waits for Kit to confirm, shows errors, blocks double submits, counts a signup once per email per browser.
+let submitting = false, netFails = 0;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function signedUpBefore(email) { try { return (JSON.parse(localStorage.getItem('tgp_signed') || '[]')).indexOf(email) >= 0; } catch(e) { return false; } }
+function rememberSignup(email) { try { const l = JSON.parse(localStorage.getItem('tgp_signed') || '[]'); if (l.indexOf(email) < 0) { l.push(email); localStorage.setItem('tgp_signed', JSON.stringify(l.slice(-10))); } } catch(e){} }
 document.getElementById('emailForm').addEventListener('submit', (e) => {
   e.preventDefault();
+  if (submitting) return;
   const err = document.getElementById('err5');
-  const email = document.getElementById('emailInput').value.trim();
-  if (!email || !email.includes('@')) { err.textContent = 'Please enter a valid email.'; return; }
+  const btn = document.getElementById('showResults');
+  const email = document.getElementById('emailInput').value.trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) { err.textContent = 'Please enter a valid email address, like name@example.com.'; return; }
   err.textContent = '';
   state.email = email;
 
-  // Compute results
   const r = computeResults();
   const pctRounded = Math.round(r.percentile);
-  const targetLowIn = cmDisplay(r.mpLow);
-  const targetHighIn = cmDisplay(r.mpHigh);
-  const targetMidIn = cmDisplay(r.mpMid);
-
-  // Fill hidden fields for Kit
+  const targetText = r.hasFamily ? (cmDisplay(r.mpLow) + ' to ' + cmDisplay(r.mpHigh)) : 'needs both parents’ heights';
+  const src = state.utm.utm_source ? `${state.utm.utm_source}-${state.utm.utm_campaign || ''}` : 'growth-check-direct';
   document.getElementById('fieldAge').value = state.age;
   document.getElementById('fieldPct').value = pctRounded;
-  document.getElementById('fieldTarget').value = `${targetLowIn} — ${targetHighIn}`;
-
-  // Preserve UTM as source
-  const src = state.utm.utm_source ? `${state.utm.utm_source}-${state.utm.utm_campaign || ''}` : 'growth-check-direct';
+  document.getElementById('fieldTarget').value = targetText;
   document.getElementById('sourceField').value = src;
 
-  // Fire tracking
-  track('quiz_complete', { age: state.age, percentile: pctRounded });
-  try { localStorage.setItem('tgp_last_check', JSON.stringify({age: state.age, cm: Math.round(state.childCm*10)/10, p: Math.round(r.percentile*10)/10, t: Date.now()})); } catch(e){} // tgp-engage-v1
-  track('email_capture', { source: src });
-
-  // Submit to Kit in the background via fetch (avoid navigation)
-  const formData = new FormData(e.target);
+  submitting = true; btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending...';
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const timer = setTimeout(() => { try { ctrl && ctrl.abort(); } catch(x){} }, 15000);
   fetch('https://api.convertkit.com/v3/forms/9896325/subscribe', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({api_key: '9JSd-76ZSveD4nbFfGu8ow', email: email, fields: {age: state.age, percentile: pctRounded, target_range: targetLowIn + ' to ' + targetHighIn}})
-  }).catch(() => {});
+    signal: ctrl ? ctrl.signal : undefined,
+    body: JSON.stringify({api_key: '9JSd-76ZSveD4nbFfGu8ow', email: email, fields: {son_age: state.age, son_percentile: pctRounded, target_range: targetText, source: src}})
+  }).then(resp => resp.json().catch(() => ({})).then(j => ({ ok: resp.ok, status: resp.status, j })))
+  .then(({ ok, status, j }) => {
+    clearTimeout(timer);
+    if (!ok || !j || !j.subscription) {
+      if (!status || status >= 500) throw new Error('server');
+      submitting = false; btn.disabled = false; btn.textContent = label;
+      err.textContent = 'That email didn’t go through. Please check it and try again.';
+      track('growth_check_signup_error', { kind: 'rejected', status: status });
+      return;
+    }
+    const created = Date.parse(j.subscription.created_at || '');
+    const isNew = !signedUpBefore(email) && !(created && Date.now() - created > 30 * 60 * 1000);
+    if (isNew) track('growth_check_signup', { source: src, age: state.age, parents_known: (state.momCm ? 1 : 0) + (state.dadCm ? 1 : 0) }, true);
+    else track('growth_check_signup_repeat', { source: src }, true);
+    rememberSignup(email);
+    showSummary(r, pctRounded, isNew ? true : 'repeat');
+  }).catch(() => {
+    clearTimeout(timer);
+    submitting = false; btn.disabled = false; btn.textContent = label;
+    netFails++;
+    track('growth_check_signup_error', { kind: 'network', tries: netFails });
+    if (netFails >= 2) { showSummary(r, pctRounded, false); return; }
+    err.textContent = 'We couldn’t reach our email service. Please check your connection and tap the button again.';
+  });
+});
+
+function showSummary(r, pctRounded, emailed) {
+  try { localStorage.setItem('tgp_last_check', JSON.stringify({age: state.age, cm: Math.round(state.childCm*10)/10, p: Math.round(r.percentile*10)/10, t: Date.now()})); } catch(e){} // tgp-engage-v1
+  const targetLowIn = r.hasFamily ? cmDisplay(r.mpLow) : '';
+  const targetHighIn = r.hasFamily ? cmDisplay(r.mpHigh) : '';
+  const targetMidIn = r.hasFamily ? cmDisplay(r.mpMid) : '';
+  document.getElementById('rTargetBox').style.display = r.hasFamily ? '' : 'none';
+  document.getElementById('rTargetHelp').style.display = r.hasFamily ? '' : 'none';
+  document.getElementById('rTargetMissing').style.display = r.hasFamily ? 'none' : '';
+  document.getElementById('rSentNote').textContent = emailed === 'repeat'
+    ? 'You’re already on our list, so we didn’t send a new copy. This page has his updated summary; save or screenshot it if you want to keep it.'
+    : emailed
+    ? 'We’ve sent a copy of this summary to your email. Watch for it in the next few minutes (check Promotions or Spam if you don’t see it).'
+    : 'We couldn’t reach our email service just now, so a copy may not arrive. You can run the check again later to get it by email.';
+  if (r.percentile < 10) {
+    const li = document.createElement('li');
+    li.textContent = 'Would a bone age X-ray or a check with a growth specialist help, given where he is on the chart?';
+    const ask = document.getElementById('rAskList'); if (ask && ask.children.length < 5) ask.appendChild(li);
+  }
+  track('growth_check_summary_view', { emailed: emailed ? 1 : 0 }, true);
 
   // Populate results
   document.getElementById('rAge').textContent = state.age;
@@ -707,9 +769,11 @@ document.getElementById('emailForm').addEventListener('submit', (e) => {
   const { pctPlain, meaning } = interpretation(r.percentile, r.mpMid);
   document.getElementById('rPctPlain').textContent = pctPlain;
   document.getElementById('rInterpretation').innerHTML = meaning;
-  document.getElementById('rTargetLow').textContent = targetLowIn;
-  document.getElementById('rTargetHigh').textContent = targetHighIn;
-  document.getElementById('rTargetMid').textContent = targetMidIn;
+  if (r.hasFamily) {
+    document.getElementById('rTargetLow').textContent = targetLowIn;
+    document.getElementById('rTargetHigh').textContent = targetHighIn;
+    document.getElementById('rTargetMid').textContent = targetMidIn;
+  }
 
   // Position range marker (clamp visual range 5-95 -> 0-100%)
   const clamped = Math.max(5, Math.min(95, r.percentile));
@@ -745,7 +809,7 @@ document.getElementById('emailForm').addEventListener('submit', (e) => {
   try{ (function(){
     function ord(n){ var v=n%100; if(v>=11&&v<=13) return n+'th'; return n+(['th','st','nd','rd'][n%10]||'th'); }
     var base='https://thegrowthpath.app/growth-check/?utm_source=share&utm_campaign=results-dad&utm_medium=';
-    var summary='I ran our son\'s height through the Growth Check. At ' + state.age + ' he is at the ' + ord(pctRounded) + ' percentile for height on the CDC charts, and his adult-height target from our two heights is ' + targetLowIn + ' to ' + targetHighIn + '.';
+    var summary='I ran our son\'s height through the Growth Check. At ' + state.age + ' he is at the ' + ord(pctRounded) + ' percentile for height on the CDC charts' + (r.hasFamily ? ', and his adult-height target from our two heights is ' + targetLowIn + ' to ' + targetHighIn + '.' : '.');
     var box=document.getElementById('rShareCard');
     document.getElementById('rShareSms').href='sms:?&body='+encodeURIComponent(summary+' Takes 2 minutes if you want to look: '+base+'sms');
     document.getElementById('rShareEmail').href='mailto:?subject='+encodeURIComponent('Our son\'s Growth Check')+'&body='+encodeURIComponent(summary+'\n\nTakes 2 minutes if you want to look:\n'+base+'email');
@@ -757,15 +821,14 @@ document.getElementById('emailForm').addEventListener('submit', (e) => {
 
   // Advance
   showScreen('results');
-});
+}
 
 // Init
-track('landing', { path: '/growth-check/' });
 // tgp-prefill-v1: quick check on guides hands over age + height so the parent starts at step 3
 (function(){ try {
   var q = new URLSearchParams(location.search);
   var a = parseInt(q.get('age'), 10), f = parseInt(q.get('ft'), 10), i = parseFloat(q.get('in'));
-  if (!(a >= 2 && a <= 18)) return;
+  if (!(a >= 8 && a <= 16)) return;
   ageSel.value = String(a); document.getElementById('next1').click();
   if (f >= 3 && f <= 7 && i >= 0 && i < 12) {
     document.getElementById('childFt').value = f; document.getElementById('childIn').value = i;
@@ -796,12 +859,6 @@ track('landing', { path: '/growth-check/' });
 <!-- /tgp-fbq-events-v2 -->
 
 <!-- tgp-fbq-kit-click-v1 -->
-<script>
-document.addEventListener('click', function(ev){
-  var el = ev.target && ev.target.closest && ev.target.closest('a[data-magnet="prep-kit-buy"]');
-  if(el && typeof fbq === 'function'){ try{ fbq('trackCustom','KitInterest',{content_name:'Prep Kit', source: el.getAttribute('data-src')||''}); }catch(e){} }
-}, true);
-</script>
 <script src="/assets/tgp-share.js"></script>
 </body>
 </html>

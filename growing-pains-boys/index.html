@@ -17,11 +17,12 @@
 <meta property="og:url" content="https://thegrowthpath.app/growing-pains-boys/" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="The Growth Path" />
+<script>/* tgp-ga-v2: ?tgp_test=1 turns off tracking in this browser (tgp_test=0 turns it back on); internal utm links keep the original source */(function(){try{var s=location.search,ls=window.localStorage;if(/[?&]tgp_test=1(&|$)/.test(s))ls.setItem('tgp_internal','1');if(/[?&]tgp_test=0(&|$)/.test(s))ls.removeItem('tgp_internal');if(ls.getItem('tgp_internal')==='1'){window['ga-disable-G-FLQ59P8X51']=true;window.tgpInternal=1;}}catch(e){}try{var r=document.referrer,h=location.hostname.replace(/^www\./,'');if(r&&/[?&]utm_/.test(location.search)&&r.replace(/^https?:\/\/(www\.)?/,'').split(/[\/?#]/)[0]===h){var u=new URL(location.href);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'].forEach(function(k){u.searchParams.delete(k)});window.tgpPageLocation=u.href;}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLQ59P8X51"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date()); gtag('config', 'G-FLQ59P8X51');
+gtag('js', new Date()); gtag('config', 'G-FLQ59P8X51', window.tgpPageLocation ? {page_location: window.tgpPageLocation} : {});
 </script>
 <style>:root {
   --ink: #1a2e26;
@@ -260,13 +261,6 @@ th { background: var(--accent-soft); font-weight: 600; font-family: 'Fraunces', 
 <!-- tgp-pin-v1 -->
 <aside class="tgp-pin" style="max-width:680px;margin:2rem auto;text-align:center;font-family:Inter,system-ui,sans-serif;"><p style="margin:0 0 .6rem;font-weight:600;color:#1a2e26;">Save this for later</p><img src="/pins/img/growing-pains.png" alt="Growing pains in boys: normal or not?" width="300" height="450" loading="lazy" data-pin-description="The usual pattern, what helps tonight, and the signs that mean a doctor should check." style="max-width:300px;width:100%;height:auto;border-radius:10px;border:1px solid #E5E1D8;"></aside>
 <!-- /tgp-pin-v1 -->
-<!-- tgp-kit-link-v1 -->
-<aside class="kit-link" style="max-width:680px;margin:1.5rem auto;padding:1.25rem 1.35rem;background:#F7F4EE;border:1px solid #E5E1D8;border-radius:12px;box-sizing:border-box;">
-  <p style="margin:0 0 0.4rem;font-weight:600;color:#1B4A3E;font-size:1.02rem;">Pediatrician visit coming up?</p>
-  <p style="margin:0 0 0.9rem;color:#5A6670;font-size:0.95rem;line-height:1.55;">The $49 Growth Visit Prep Kit is six printable documents that turn his growth history, your questions and your notes into something the pediatrician actually reads. Instant PDF download, 30-day money-back guarantee.</p>
-  <a href="https://thegrowthpathapp.gumroad.com/l/growth-visit-prep-kit" data-magnet="prep-kit-buy" data-src="growing-pains-boys" style="display:inline-block;padding:0.65rem 1.2rem;background:#1B4A3E;color:#fff;border-radius:999px;text-decoration:none;font-weight:600;font-size:0.95rem;">See the Prep Kit</a>
-</aside>
-<!-- /tgp-kit-link-v1 -->
 
   <h2>Frequently asked questions</h2>
   <h3>What do growing pains feel like?</h3>
@@ -289,6 +283,6 @@ document.addEventListener('click', function(ev){
   if(el && typeof fbq === 'function'){ try{ fbq('trackCustom','KitInterest',{content_name:'Prep Kit', source: el.getAttribute('data-src')||''}); }catch(e){} }
 }, true);
 </script>
-<script src="/assets/tgp-engage.js?v=5" defer></script>
+<script src="/assets/tgp-engage.js?v=6" defer></script>
 </body>
 </html>
