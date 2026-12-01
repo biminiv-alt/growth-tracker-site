@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
+<script>/* tgp-ga-v2: ?tgp_test=1 turns off tracking in this browser (tgp_test=0 turns it back on); internal utm links keep the original source */(function(){try{var s=location.search,ls=window.localStorage;if(/[?&]tgp_test=1(&|$)/.test(s))ls.setItem('tgp_internal','1');if(/[?&]tgp_test=0(&|$)/.test(s))ls.removeItem('tgp_internal');if(ls.getItem('tgp_internal')==='1'){window['ga-disable-G-FLQ59P8X51']=true;window.tgpInternal=1;}}catch(e){}try{var r=document.referrer,h=location.hostname.replace(/^www\./,'');if(r&&/[?&]utm_/.test(location.search)&&r.replace(/^https?:\/\/(www\.)?/,'').split(/[\/?#]/)[0]===h){var u=new URL(location.href);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'].forEach(function(k){u.searchParams.delete(k)});window.tgpPageLocation=u.href;}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLQ59P8X51"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-FLQ59P8X51', { 'send_page_view': true });
+  gtag('config', 'G-FLQ59P8X51', window.tgpPageLocation ? {page_location: window.tgpPageLocation} : {});
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,6 +40,7 @@
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(window.tgpInternal){fbq('consent','revoke');}
 fbq('init', '1284057693733197');fbq('track', 'PageView');
 </script>
 </head>
@@ -239,6 +241,6 @@ document.addEventListener('click', function(ev){
   if(el && typeof fbq === 'function'){ try{ fbq('trackCustom','KitInterest',{content_name:'Prep Kit', source: el.getAttribute('data-src')||''}); }catch(e){} }
 }, true);
 </script>
-<script src="/assets/tgp-engage.js?v=5" defer></script>
+<script src="/assets/tgp-engage.js?v=6" defer></script>
 </body>
 </html>
