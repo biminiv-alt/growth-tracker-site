@@ -680,7 +680,7 @@ function interpretation(pct, mpMid) {
     meaning = `<p>Your son currently tracks around the median for boys his age. This is the most common band and generally the least eventful. The pattern to watch: whether he continues to track along the same percentile line as he grows. A boy holding his percentile is a boy growing normally, whatever that percentile is.</p>`;
   } else if (pct >= 10) {
     pctPlain = `He's on the shorter side for his age (${pctRounded}th percentile).`;
-    meaning = `<p>Your son currently tracks in the shorter band for boys his age. This is <em>not</em> automatically a red flag. Many boys stay at their percentile through childhood and reach a normal adult height. What matters more is whether he's <em>tracking</em> — staying near the same percentile line over time — versus <em>crossing</em> percentile lines downward. The mid-parental target below is often the better long-term signal.</p>`;
+    meaning = `<p>Your son currently tracks in the shorter band for boys his age. This is <em>not</em> automatically a red flag. Many boys stay at their percentile through childhood and reach a normal adult height. What matters more is whether he's <em>tracking</em> — staying near the same percentile line over time — versus <em>crossing</em> percentile lines downward. The family-height range above is often the better long-term signal.</p>`;
   } else {
     pctPlain = `He's in the shortest ${pctRounded}% for his age.`;
     meaning = `<p>Your son currently tracks in the shortest band for boys his age. This alone doesn't mean anything is wrong — some boys grow into the lower percentile and stay there normally. But this <em>is</em> the band where doctors typically recommend closer tracking. The next steps below matter more here than at any other percentile. If he's also crossing percentile lines downward, that's the signal to raise it with his pediatrician sooner rather than later.</p>`;
@@ -737,7 +737,7 @@ document.getElementById('emailForm').addEventListener('submit', (e) => {
     if (isNew) track('growth_check_signup', { source: src, age: state.age, parents_known: (state.momCm ? 1 : 0) + (state.dadCm ? 1 : 0) }, true);
     else track('growth_check_signup_repeat', { source: src }, true);
     rememberSignup(email);
-    showSummary(r, pctRounded, true);
+    showSummary(r, pctRounded, isNew ? true : 'repeat');
   }).catch(() => {
     clearTimeout(timer);
     submitting = false; btn.disabled = false; btn.textContent = label;
@@ -756,7 +756,9 @@ function showSummary(r, pctRounded, emailed) {
   document.getElementById('rTargetBox').style.display = r.hasFamily ? '' : 'none';
   document.getElementById('rTargetHelp').style.display = r.hasFamily ? '' : 'none';
   document.getElementById('rTargetMissing').style.display = r.hasFamily ? 'none' : '';
-  document.getElementById('rSentNote').textContent = emailed
+  document.getElementById('rSentNote').textContent = emailed === 'repeat'
+    ? 'You’re already on our list, so we didn’t send a new copy. This page has his updated summary; save or screenshot it if you want to keep it.'
+    : emailed
     ? 'We’ve sent a copy of this summary to your email. Watch for it in the next few minutes (check Promotions or Spam if you don’t see it).'
     : 'We couldn’t reach our email service just now, so a copy may not arrive. You can run the check again later to get it by email.';
   if (r.percentile < 10) {
