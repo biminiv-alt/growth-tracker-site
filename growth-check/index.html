@@ -716,7 +716,7 @@ document.getElementById('emailForm').addEventListener('submit', (e) => {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
     signal: ctrl ? ctrl.signal : undefined,
-    body: JSON.stringify({api_key: '9JSd-76ZSveD4nbFfGu8ow', email: email, fields: {age: state.age, percentile: pctRounded, target_range: targetText, source: src}})
+    body: JSON.stringify({api_key: '9JSd-76ZSveD4nbFfGu8ow', email: email, fields: {son_age: state.age, son_percentile: pctRounded, target_range: targetText, source: src}})
   }).then(resp => resp.json().catch(() => ({})).then(j => ({ ok: resp.ok, status: resp.status, j })))
   .then(({ ok, status, j }) => {
     clearTimeout(timer);
