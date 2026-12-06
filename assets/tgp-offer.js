@@ -1,0 +1,34 @@
+/* tgp-offer-v1: offer blocks on guide pages. Sends anonymous Google Analytics events only:
+   offer_block_view (block scrolled into view), offer_click (Prep Pack button), offer_alt_click (Growth Check link).
+   ?tgp_test=1 visitors are already excluded by the page's GA setup. */
+(function(){
+  if (window.__tgpOffer) return; window.__tgpOffer = 1;
+  function ev(name, p){ try{ if (window.gtag) gtag('event', name, p || {}); }catch(e){} }
+  function base(box){ return { placement: 'guide', page_slug: box.getAttribute('data-offer-page') || location.pathname }; }
+  function init(){
+    var boxes = document.querySelectorAll('aside.tgp-offer');
+    Array.prototype.forEach.call(boxes, function(box){
+      if ('IntersectionObserver' in window) {
+        var seen = false;
+        var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+          if (e.isIntersecting && !seen) { seen = true; ev('offer_block_view', base(box)); io.disconnect(); }
+        }); }, { threshold: 0.4 });
+        io.observe(box);
+      }
+      box.addEventListener('click', function(e){
+        var a = e.target && e.target.closest && e.target.closest('a');
+        if (!a) return;
+        var p = base(box);
+        if (a.hasAttribute('data-offer')) {
+          p.offer = a.getAttribute('data-offer'); p.value = 29; p.currency = 'USD'; p.transport_type = 'beacon';
+          ev('offer_click', p);
+          try { if (typeof fbq === 'function') fbq('trackCustom', 'KitInterest', { content_name: 'Prep Pack', source: p.page_slug }); } catch(x){}
+        } else {
+          p.transport_type = 'beacon';
+          ev('offer_alt_click', p);
+        }
+      }, true);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
