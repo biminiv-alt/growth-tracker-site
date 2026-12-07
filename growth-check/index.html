@@ -826,7 +826,7 @@ function showSummary(r, pctRounded, emailed) {
   if (state.age >= 10 && state.age <= 18) {
     related.push({
       href: `/average-height-${state.age}-year-old-boy/?${utm}`,
-      title: `Average height for a ${state.age}-year-old boy (full percentile table)`
+      title: `Average height for ${[8,11,18].includes(state.age) ? "an" : "a"} ${state.age}-year-old boy (full percentile table)`
     });
   }
   if (r.percentile < 25) {
