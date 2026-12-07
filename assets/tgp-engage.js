@@ -100,7 +100,7 @@
     if(!anchor) return;
 
     var prev=load(), pa=pageAge();
-    var opts='<option value="">Age</option>'; for(var a=8;a<=16;a++) opts+='<option value="'+a+'">'+a+' years old</option>';
+    var opts='<option value="">Age</option>'; for(var a=8;a<=18;a++) opts+='<option value="'+a+'">'+a+' years old</option>';
     var box=el('aside',{'class':'tgpe tgpe-qc','aria-label':'Quick height check'},
       '<h3>Quick check: where is he right now?</h3>'+
       '<p>Enter his age and height. You will see his CDC percentile in one second. Nothing is sent or saved anywhere but your own browser.</p>'+
