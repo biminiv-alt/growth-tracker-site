@@ -1,10 +1,15 @@
-/* tgp-offer-v1: offer blocks on guide pages. Sends anonymous Google Analytics events only:
+/* tgp-offer-v1: offer blocks on guide pages (v2 Dec 7: optional data-offer-placement / -band / -age, used on Growth Check results). Sends anonymous Google Analytics events only:
    offer_block_view (block scrolled into view), offer_click (Prep Pack button), offer_alt_click (Growth Check link).
    ?tgp_test=1 visitors are already excluded by the page's GA setup. */
 (function(){
   if (window.__tgpOffer) return; window.__tgpOffer = 1;
   function ev(name, p){ try{ if (window.gtag) gtag('event', name, p || {}); }catch(e){} }
-  function base(box){ return { placement: 'guide', page_slug: box.getAttribute('data-offer-page') || location.pathname }; }
+  function base(box){
+    var p = { placement: box.getAttribute('data-offer-placement') || 'guide', page_slug: box.getAttribute('data-offer-page') || location.pathname };
+    var band = box.getAttribute('data-offer-band'), age = box.getAttribute('data-offer-age');
+    if (band) p.pct_band = band; if (age) p.age = age;
+    return p;
+  }
   function init(){
     var boxes = document.querySelectorAll('aside.tgp-offer');
     Array.prototype.forEach.call(boxes, function(box){

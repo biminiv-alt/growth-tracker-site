@@ -398,6 +398,22 @@ button.secondary {
       <div class="what-this-means" id="rInterpretation"></div>
     </div>
 
+    <!-- tgp-results-offer-v1: $29 Prep Pack on the results screen (Dec 7). Shown for percentiles under 75; copy set by band in showSummary(). -->
+    <aside class="result-card tgp-offer" id="rOfferCard" data-offer-page="growth-check-results" data-offer-placement="growth_check_results" style="display:none;background:#F7F4EE;border-color:#E5E1D8;">
+      <p style="margin:0 0 .35rem;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A6D3B;">Your next step</p>
+      <h2 id="rOfferHead" style="margin:0 0 .5rem;font-family:Fraunces,Georgia,serif;font-weight:600;color:#1B4A3E;font-size:1.3rem;line-height:1.25;">Make his next checkup count</h2>
+      <p id="rOfferLead" style="margin:0 0 .6rem;color:#43525A;font-size:.98rem;line-height:1.55;"></p>
+      <ul style="margin:0 0 1rem;padding-left:1.15rem;color:#43525A;font-size:.95rem;line-height:1.55;">
+        <li>A <strong>Growth History Log</strong> to start with today’s measurement</li>
+        <li>A <strong>one-page brief</strong> to hand the doctor at the start of the visit</li>
+        <li><strong>30 questions</strong> in six areas, so you pick the ones that fit him</li>
+        <li>Signs worth a call sooner, and a <strong>plain-English glossary</strong> with a source for every term</li>
+      </ul>
+      <a id="rOfferBtn" href="https://thegrowthpathapp.gumroad.com/l/doctor-visit-prep-pack" data-offer="A" data-magnet="prep-kit-buy" data-src="growth-check-results" style="display:inline-block;padding:.8rem 1.4rem;border-radius:8px;background:#1B4A3E;color:#fff;font-weight:600;font-size:1rem;text-decoration:none;border:0;">Get the Doctor Visit Prep Pack, $29</a>
+      <p style="margin:.75rem 0 0;color:#6B777E;font-size:.84rem;line-height:1.5;">Fillable PDF, instant download, 30-day money-back guarantee. It organizes what you bring; it doesn’t diagnose anything or change how tall he grows.</p>
+    </aside>
+    <!-- /tgp-results-offer-v1 -->
+
     <!-- tgp-share-v1 -->
     <div class="result-card tgp-share" id="rShareCard" data-kind="results" data-id="growth-check-results" data-title="The Growth Check">
       <h2 style="margin-top:0;">Send this to his dad</h2>
@@ -761,7 +777,31 @@ function showSummary(r, pctRounded, emailed) {
     li.textContent = 'Would a bone age X-ray or a check with a growth specialist help, given where he is on the chart?';
     const ask = document.getElementById('rAskList'); if (ask && ask.children.length < 5) ask.appendChild(li);
   }
-  track('growth_check_summary_view', { emailed: emailed ? 1 : 0 }, true);
+  const pctBand = r.percentile < 10 ? 'under10' : r.percentile < 25 ? '10to24' : r.percentile < 75 ? '25to74' : '75plus';
+  track('growth_check_summary_view', { emailed: emailed ? 1 : 0, pct_band: pctBand, age: state.age }, true);
+
+  // tgp-results-offer-v1: Prep Pack card, copy by percentile band; hidden for 75th+ (tall sons are outside the core audience)
+  try { (function(){
+    const card = document.getElementById('rOfferCard'); if (!card) return;
+    if (pctBand === '75plus') { card.style.display = 'none'; return; }
+    const h = cmDisplay(state.childCm), a = state.age;
+    let head, lead;
+    if (pctBand === 'under10') {
+      head = 'He’s in the band doctors watch more closely. Make his next checkup count.';
+      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. What his pediatrician needs is the trend, the family history and your questions in one place, so the few minutes you get go to what matters for him.';
+    } else if (pctBand === '10to24') {
+      head = 'On the shorter side? Walk into his next checkup with the full picture.';
+      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. Whether he’s holding his line or slipping is what tells his doctor the most, and it’s easy to forget the details in the room.';
+    } else {
+      head = 'Still worried he’s shorter than his friends? Get clear answers at his next checkup.';
+      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. If his height keeps coming up at home or on the team, bring his history and your questions so you leave the visit with clear answers.';
+    }
+    document.getElementById('rOfferHead').textContent = head;
+    document.getElementById('rOfferLead').textContent = lead;
+    card.setAttribute('data-offer-band', pctBand);
+    card.setAttribute('data-offer-age', String(a));
+    card.style.display = '';
+  })(); } catch(offerErr){}
 
   // Populate results
   document.getElementById('rAge').textContent = state.age;
@@ -860,5 +900,6 @@ function showSummary(r, pctRounded, emailed) {
 
 <!-- tgp-fbq-kit-click-v1 -->
 <script src="/assets/tgp-share.js"></script>
+<script src="/assets/tgp-offer.js?v=2" defer></script>
 </body>
 </html>
