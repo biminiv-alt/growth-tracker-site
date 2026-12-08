@@ -398,6 +398,16 @@ button.secondary {
       <div class="what-this-means" id="rInterpretation"></div>
     </div>
 
+    <!-- tgp-needs-v1: one-question needs survey (Dec 8). Fires GA events need_answer (param need) and need_<value>; no personal data collected. -->
+    <div class="result-card" id="rNeedsCard" style="background:#F3F8F5;border-color:#D9E3DE;">
+      <h2 style="margin-top:0;">One quick question: what would help you most right now?</h2>
+      <p class="helper" style="margin-top:0;">Tap one. It helps us decide what to build next for parents like you. Nothing about you or your son is sent.</p>
+      <div id="rNeedsOpts"><button type="button" data-need="doctor_or_wait" style="display:block;width:100%;text-align:left;margin:0 0 .5rem;padding:.7rem 1rem;border-radius:10px;border:1px solid #D9E3DE;background:#fff;color:#1a2e26;font:500 .97rem Inter,system-ui,sans-serif;cursor:pointer;">Knowing whether he should see a doctor</button><button type="button" data-need="visit_prep" style="display:block;width:100%;text-align:left;margin:0 0 .5rem;padding:.7rem 1rem;border-radius:10px;border:1px solid #D9E3DE;background:#fff;color:#1a2e26;font:500 .97rem Inter,system-ui,sans-serif;cursor:pointer;">Getting ready for his next doctor visit</button><button type="button" data-need="tracking" style="display:block;width:100%;text-align:left;margin:0 0 .5rem;padding:.7rem 1rem;border-radius:10px;border:1px solid #D9E3DE;background:#fff;color:#1a2e26;font:500 .97rem Inter,system-ui,sans-serif;cursor:pointer;">Tracking his growth over time</button><button type="button" data-need="confidence" style="display:block;width:100%;text-align:left;margin:0 0 .5rem;padding:.7rem 1rem;border-radius:10px;border:1px solid #D9E3DE;background:#fff;color:#1a2e26;font:500 .97rem Inter,system-ui,sans-serif;cursor:pointer;">Helping him feel OK about his height</button><button type="button" data-need="adult_height" style="display:block;width:100%;text-align:left;margin:0 0 .5rem;padding:.7rem 1rem;border-radius:10px;border:1px solid #D9E3DE;background:#fff;color:#1a2e26;font:500 .97rem Inter,system-ui,sans-serif;cursor:pointer;">Knowing how tall he will end up</button><button type="button" data-need="other" style="display:block;width:100%;text-align:left;margin:0 0 .5rem;padding:.7rem 1rem;border-radius:10px;border:1px solid #D9E3DE;background:#fff;color:#1a2e26;font:500 .97rem Inter,system-ui,sans-serif;cursor:pointer;">Something else</button></div>
+      <p id="rNeedsThanks" style="display:none;margin:.25rem 0 0;color:#1B4A3E;font-weight:600;">Thank you. That really helps.</p>
+    </div>
+    <script>(function(){var c=document.getElementById("rNeedsCard");if(!c)return;var done=false;c.addEventListener("click",function(e){var b=e.target.closest("[data-need]");if(!b||done)return;done=true;var v=b.getAttribute("data-need");var band=c.getAttribute("data-band")||"",age=c.getAttribute("data-age")||"";try{if(window.gtag){gtag("event","need_answer",{need:v,pct_band:band,age:age});gtag("event","need_"+v,{pct_band:band,age:age});}}catch(err){}document.getElementById("rNeedsOpts").style.display="none";document.getElementById("rNeedsThanks").style.display="";});})();</script>
+    <!-- /tgp-needs-v1 -->
+
     <!-- tgp-results-offer-v1: $29 Prep Pack on the results screen (Dec 7). Shown for percentiles under 75; copy set by band in showSummary(). -->
     <aside class="result-card tgp-offer" id="rOfferCard" data-offer-page="growth-check-results" data-offer-placement="growth_check_results" style="display:none;background:#F7F4EE;border-color:#E5E1D8;">
       <p style="margin:0 0 .35rem;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A6D3B;">Your next step</p>
@@ -779,6 +789,7 @@ function showSummary(r, pctRounded, emailed) {
   }
   const pctBand = r.percentile < 10 ? 'under10' : r.percentile < 25 ? '10to24' : r.percentile < 75 ? '25to74' : '75plus';
   track('growth_check_summary_view', { emailed: emailed ? 1 : 0, pct_band: pctBand, age: state.age }, true);
+  try { const nc = document.getElementById('rNeedsCard'); if (nc) { nc.setAttribute('data-band', pctBand); nc.setAttribute('data-age', String(state.age)); } } catch(e){} // tgp-needs-v1
 
   // tgp-results-offer-v1: Prep Pack card, copy by percentile band; hidden for 75th+ (tall sons are outside the core audience)
   try { (function(){
