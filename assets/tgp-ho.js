@@ -100,9 +100,10 @@
     if (o) {
       var px = X(o.age + 0.5), py = Y(o.cm);
       if (o.low && o.high) {
-        var bx = X(20) - 9;
-        s.push('<rect x="' + bx.toFixed(1) + '" y="' + Y(o.high).toFixed(1) + '" width="18" height="' + (Y(o.low) - Y(o.high)).toFixed(1) + '" rx="4" fill="#b8935a" fill-opacity="0.35" stroke="#8a6b3d" stroke-width="1"/>');
-        s.push('<line x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + X(20).toFixed(1) + '" y2="' + Y(o.center).toFixed(1) + '" stroke="#8a6b3d" stroke-width="1.2" stroke-dasharray="4 4"/>');
+        var bx = X(20) - 26;
+        s.push('<line x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + (bx + 8).toFixed(1) + '" y2="' + Y(o.center).toFixed(1) + '" stroke="#8a6b3d" stroke-width="1.2" stroke-dasharray="4 4"/>');
+        s.push('<rect x="' + bx.toFixed(1) + '" y="' + Y(o.high).toFixed(1) + '" width="16" height="' + (Y(o.low) - Y(o.high)).toFixed(1) + '" rx="4" fill="#b8935a" fill-opacity="0.45" stroke="#8a6b3d" stroke-width="1"/>');
+        s.push('<text x="' + (bx - 4).toFixed(1) + '" y="' + (Y(o.high) - 6).toFixed(1) + '" font-size="11" font-weight="600" fill="#8a6b3d" text-anchor="middle">Likely adult range</text>');
       }
       s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="6.5" fill="#b8935a" stroke="#fff" stroke-width="2"/>');
       if (opts.label !== false) s.push('<text x="' + (px + 10).toFixed(1) + '" y="' + (py - 10).toFixed(1) + '" font-size="12" font-weight="600" fill="#1a2e26">Today: ' + ftIn(o.cm) + '</text>');
