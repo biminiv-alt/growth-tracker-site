@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>How Tall Will My Son Be? Free 60-Second Height Outlook | The Growth Path</title>
-<meta name="description" content="Four numbers, 60 seconds: see your son's height percentile today, his likely adult height range from both parents' heights and his growth so far, and whether he's on track. Free, no email needed." />
+<title>How Tall Will My Son Be? Free Height Predictor for Boys 8-18 | The Growth Path</title>
+<meta name="description" content="How tall will your son be? Enter his age, his height and both parents' heights to see his likely adult height range, his percentile today and whether he's on track. Free, 60 seconds, no email. Uses CDC growth charts." />
 <link rel="canonical" href="https://thegrowthpath.app/height-outlook/" />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="How tall will he likely be? Free 60-second Height Outlook" />
+<meta property="og:title" content="How tall will my son be? Free height predictor for boys" />
 <meta property="og:description" content="His percentile today, his likely adult height range and whether he's on track. Free, no email needed." />
 <meta property="og:url" content="https://thegrowthpath.app/height-outlook/" />
 <meta property="og:site_name" content="The Growth Path" />
@@ -31,6 +31,9 @@ fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1284057693733197&ev=PageView&noscript=1"/></noscript>
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Height Outlook: how tall will my son be?", "url": "https://thegrowthpath.app/height-outlook/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Free height predictor for boys 8 to 18. Uses his age and height plus both parents' heights to show his percentile today and a likely adult height range.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "The Growth Path", "url": "https://thegrowthpath.app/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How tall will my son be if I'm 5'4\" and his dad is 5'10\"?", "acceptedAnswer": {"@type": "Answer", "text": "His family-height estimate is about 5'9.5\", and most boys land within about 3 to 4 inches of that, so roughly 5'6\" to 6'1\". His current percentile and puberty timing decide where he lands inside it."}}, {"@type": "Question", "name": "At what age can you predict a boy's adult height?", "acceptedAnswer": {"@type": "Answer", "text": "You can make a rough estimate at any age from the parents' heights. Predictions get harder from about 11 to 15, when boys hit puberty at very different times, and much firmer once puberty is well along or finished."}}, {"@type": "Question", "name": "Does height come from the mother or the father?", "acceptedAnswer": {"@type": "Answer", "text": "Both, roughly equally. That's why the formula averages the two."}}, {"@type": "Question", "name": "Can my son end up taller than his dad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many sons do, especially when mom is tall, because height comes from both sides of the family."}}, {"@type": "Question", "name": "Do height calculators work for late bloomers?", "acceptedAnswer": {"@type": "Answer", "text": "Percentile-only calculators tend to underestimate late bloomers, because they assume he'll stay on today's percentile. Boys who start puberty late often climb percentiles during their spurt. Combining the family estimate with his percentile softens that."}}, {"@type": "Question", "name": "Is this the same as a doctor's prediction?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses the same standard formula and CDC growth charts that pediatricians start with, but a doctor can also check his bone age and growth over time. Use the result as a starting point for that conversation."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thegrowthpath.app/"}, {"@type": "ListItem", "position": 2, "name": "How tall will my son be? Height Outlook", "item": "https://thegrowthpath.app/height-outlook/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -73,17 +76,28 @@ button.primary:hover,a.primary:hover{background:var(--terra-700)}
 .small{font-size:.82rem;color:#6B777E;line-height:1.5}
 .disclaimer{font-size:.78rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1rem;line-height:1.5}
 a{color:var(--green)}
+.topnav{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.25rem}
+.topnav .brand{margin-bottom:0}
+.topnav .nl{font-size:.9rem;color:var(--ink-soft);text-decoration:none}
+.guide{margin-top:2rem}
+.guide>h2{margin-top:1.8rem}
+.guide p{font-size:.97rem;color:#33434A;margin-bottom:.8rem}
+.guide ul{margin:0 0 .9rem 1.2rem;font-size:.97rem;color:#33434A}
+.guide li{margin-bottom:.45rem}
+.guide .answer h2{font-size:1.2rem;margin-top:0}
+.guide .faq h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.06rem;color:var(--sage-900);margin:1.1rem 0 .3rem}
+.agelinks a{display:inline-block;min-width:2.4rem;text-align:center;padding:.35rem .5rem;margin:0 .3rem .4rem 0;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;font-weight:600}
 @media(max-width:420px){h1{font-size:1.65rem}.big{font-size:2.05rem}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <a class="brand" href="/">The Growth Path</a>
+<main class="wrap" id="top">
+  <nav class="topnav"><a class="brand" href="/">The Growth Path</a><a class="nl" href="/articles/">Guides</a></nav>
 
   <section id="form">
     <div class="eyebrow">Free Height Outlook &middot; 60 seconds</div>
-    <h1>How tall is he likely to be, and is he on track?</h1>
-    <p class="lede">Four numbers. You'll see his percentile today, his likely adult height range from both parents' heights and his growth so far, and a plain verdict. Free, no email needed.</p>
+    <h1>How tall will my son be? See his likely adult height</h1>
+    <p class="lede">A free height predictor for boys 8 to 18. Four numbers. You'll see his percentile today, his likely adult height range from both parents' heights and his growth so far, and a plain verdict. Free, no email needed.</p>
 
     <form class="card" id="hoForm" novalidate>
       <div class="field">
@@ -156,6 +170,57 @@ a{color:var(--green)}
     </div>
 
     <p style="text-align:center;margin:.6rem 0"><button type="button" id="again" style="background:none;border:0;color:var(--ink-soft);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer">Check different numbers</button></p>
+  </section>
+
+  <section class="guide" id="guide">
+    <div class="card answer">
+      <h2>Quick answer: how tall will my son be?</h2>
+      <p>The best simple estimate starts with both parents. Add mom's and dad's heights, add 5 inches, and divide by 2. That's his family-height (mid-parental) estimate, and most boys end up within about 3 to 4 inches of it. His spot on the growth chart today and the timing of his puberty move him up or down inside that range. The free check above does the math for you and shows the range.</p>
+    </div>
+
+    <h2>How his adult height is estimated</h2>
+    <p>Three things matter most, and the Height Outlook uses the first two directly:</p>
+    <ul>
+      <li><strong>Family height.</strong> Height is mostly inherited. For boys, the standard formula is (dad's height + mom's height + 5 inches) &divide; 2. Example: dad 5'10", mom 5'4" gives (70 + 64 + 5) &divide; 2 = 69.5 inches, about 5'9&frac12;". <a href="/articles/mid-parental-height-formula/">More on the mid-parental formula</a>.</li>
+      <li><strong>Where he is on the growth chart now.</strong> A boy who has tracked near the same percentile for years tends to stay near it. We read his percentile from the CDC growth charts and project it to an adult height. See <a href="/articles/average-height-boys-by-age/">average height for boys by age</a>.</li>
+      <li><strong>Puberty timing.</strong> This is the wild card. Boys who start puberty late often look short at 12 to 14, then keep growing after their friends stop. That's why a short 13-year-old can still land in his family range. <a href="/articles/signs-of-late-bloomer-boy/">Signs he's a late bloomer</a>.</li>
+    </ul>
+    <p>The Height Outlook averages the family-height estimate and his percentile projection, then shows a range of about plus or minus 3 inches, wider at ages 12 to 15 when puberty timing matters most, and wider again if you leave a parent's height blank.</p>
+
+    <h2>How accurate is a height prediction?</h2>
+    <p>No calculator can give his exact adult height, and any site that shows a single number to the inch is overstating it. Family-height and growth-chart methods give a sensible range. A bone-age X-ray, ordered by a doctor, can narrow it further, but it is still an estimate, not a promise. If you want the detail on each method, read <a href="/articles/predicting-height-formulas-explained/">every height formula compared</a> and <a href="/height-predictor-calculator-accuracy-boys/">how accurate height predictor calculators are</a>.</p>
+
+    <h2>When it's worth talking to his doctor</h2>
+    <p>Most short boys are healthy and simply follow their family pattern or a late-puberty pattern. It's worth a pediatrician visit if any of these apply:</p>
+    <ul>
+      <li>He's below the 3rd percentile for his age.</li>
+      <li>He has dropped across two or more percentile lines on his growth chart.</li>
+      <li>He's growing less than about 2 inches a year before puberty.</li>
+      <li>His likely range sits well below what both parents' heights would suggest.</li>
+      <li>He's 14 or older with no signs of puberty yet.</li>
+    </ul>
+    <p>More here: <a href="/when-to-see-pediatric-endocrinologist-growth/">when to see a pediatric endocrinologist</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <h3>How tall will my son be if I'm 5'4" and his dad is 5'10"?</h3>
+      <p>His family-height estimate is about 5'9&frac12;", and most boys land within about 3 to 4 inches of that, so roughly 5'6" to 6'1". His current percentile and puberty timing decide where he lands inside it. Enter his age and height above to see his own range.</p>
+      <h3>At what age can you predict a boy's adult height?</h3>
+      <p>You can make a rough estimate at any age from the parents' heights. Predictions get harder from about 11 to 15, when boys hit puberty at very different times, and much firmer once puberty is well along or finished.</p>
+      <h3>Does height come from the mother or the father?</h3>
+      <p>Both, roughly equally. That's why the formula averages the two. <a href="/does-height-come-from-mother-or-father/">Height from mom or dad, explained</a>.</p>
+      <h3>Can my son end up taller than his dad?</h3>
+      <p>Yes. Many sons do, especially when mom is tall, because height comes from both sides of the family. <a href="/will-my-son-be-taller-than-his-dad/">Will he be taller than his dad?</a></p>
+      <h3>Do height calculators work for late bloomers?</h3>
+      <p>Percentile-only calculators tend to underestimate late bloomers, because they assume he'll stay on today's percentile. Boys who start puberty late often climb percentiles during their spurt. Combining the family estimate with his percentile, as the Height Outlook does, softens that.</p>
+      <h3>Is this the same as a doctor's prediction?</h3>
+      <p>No. It uses the same standard formula and CDC growth charts that pediatricians start with, but a doctor can also check his bone age and growth over time. Use the result as a starting point for that conversation.</p>
+    </div>
+
+    <h2>Average height by age for boys</h2>
+    <p class="agelinks"><a href="/average-height-8-year-old-boy/">8</a> <a href="/average-height-9-year-old-boy/">9</a> <a href="/average-height-10-year-old-boy/">10</a> <a href="/average-height-11-year-old-boy/">11</a> <a href="/average-height-12-year-old-boy/">12</a> <a href="/average-height-13-year-old-boy/">13</a> <a href="/average-height-14-year-old-boy/">14</a> <a href="/average-height-15-year-old-boy/">15</a> <a href="/average-height-16-year-old-boy/">16</a> <a href="/average-height-17-year-old-boy/">17</a> <a href="/average-height-18-year-old-boy/">18</a></p>
+    <p style="font-size:.95rem">Related tools: <a href="/height-percentile-calculator/">height percentile calculator</a> &middot; <a href="/family-height-calculator/">family height calculator</a> &middot; <a href="/late-bloomer-checklist-boys/">late-bloomer checklist</a></p>
+    <p style="margin-top:1rem"><a class="primary" href="#top" id="backToCheck">Check his likely adult height</a></p>
   </section>
 
   <p class="disclaimer">The Height Outlook is parent education, not medical advice or a diagnosis. Percentiles use CDC 2000 stature-for-age data for boys, at the middle of the year of his age. The likely range averages the mid-parental height ((dad + mom + 13 cm) / 2) and the adult height at his current percentile, plus or minus about 3 inches (wider at puberty ages or when a parent's height is missing). Some boys end up outside it. If you're worried about his growth, talk to his pediatrician.</p>
@@ -243,6 +308,7 @@ a{color:var(--green)}
     try { if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { value: 19, currency: 'USD', content_name: 'Height Outlook' }); } catch(e){}
     try { localStorage.setItem('tgp_ho_checkout', String(Date.now())); } catch(e){}
   });
+  var btc=$('backToCheck'); if(btc) btc.addEventListener('click', function(e){ e.preventDefault(); if(!last){ $('result').style.display='none'; $('form').style.display='block'; } window.scrollTo({ top: 0, behavior: 'smooth' }); ev('ho_guide_cta', {}, true); });
   $('again').addEventListener('click', function(){ $('result').style.display = 'none'; $('form').style.display = 'block'; window.scrollTo({ top: 0 }); });
 
   // Optional email copy (Kit form used by the Growth Check, tagged source=height-outlook)
