@@ -408,19 +408,19 @@ button.secondary {
     <script>(function(){var c=document.getElementById("rNeedsCard");if(!c)return;var done=false;c.addEventListener("click",function(e){var b=e.target.closest("[data-need]");if(!b||done)return;done=true;var v=b.getAttribute("data-need");var band=c.getAttribute("data-band")||"",age=c.getAttribute("data-age")||"";try{if(window.gtag){gtag("event","need_answer",{need:v,pct_band:band,age:age});gtag("event","need_"+v,{pct_band:band,age:age});}}catch(err){}document.getElementById("rNeedsOpts").style.display="none";document.getElementById("rNeedsThanks").style.display="";});})();</script>
     <!-- /tgp-needs-v1 -->
 
-    <!-- tgp-results-offer-v1: $29 Prep Pack on the results screen (Dec 7). Shown for percentiles under 75; copy set by band in showSummary(). -->
+    <!-- tgp-results-offer-v1 (v2 Dec 14: $19 Height Outlook replaces the $29 Prep Pack). Shown for percentiles under 75; copy set by band in showSummary(). -->
     <aside class="result-card tgp-offer" id="rOfferCard" data-offer-page="growth-check-results" data-offer-placement="growth_check_results" style="display:none;background:#F7F4EE;border-color:#E5E1D8;">
       <p style="margin:0 0 .35rem;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A6D3B;">Your next step</p>
-      <h2 id="rOfferHead" style="margin:0 0 .5rem;font-family:Fraunces,Georgia,serif;font-weight:600;color:#1B4A3E;font-size:1.3rem;line-height:1.25;">Make his next checkup count</h2>
+      <h2 id="rOfferHead" style="margin:0 0 .5rem;font-family:Fraunces,Georgia,serif;font-weight:600;color:#1B4A3E;font-size:1.3rem;line-height:1.25;">See his full Height Outlook</h2>
       <p id="rOfferLead" style="margin:0 0 .6rem;color:#43525A;font-size:.98rem;line-height:1.55;"></p>
       <ul style="margin:0 0 1rem;padding-left:1.15rem;color:#43525A;font-size:.95rem;line-height:1.55;">
-        <li>A <strong>Growth History Log</strong> to start with today’s measurement</li>
-        <li>A <strong>one-page brief</strong> to hand the doctor at the start of the visit</li>
-        <li><strong>30 questions</strong> in six areas, so you pick the ones that fit him</li>
-        <li>Signs worth a call sooner, and a <strong>plain-English glossary</strong> with a source for every term</li>
+        <li>His <strong>likely adult height range</strong> and what it means for his age</li>
+        <li>A <strong>printable growth chart</strong> with his point plotted</li>
+        <li><strong>Growth-spurt signs</strong> and a <strong>late-bloomer checklist</strong></li>
+        <li>What actually helps, what doesn&rsquo;t, and <strong>when a doctor visit is worth it</strong>, with questions and a one-page brief</li>
       </ul>
-      <a id="rOfferBtn" href="https://thegrowthpathapp.gumroad.com/l/doctor-visit-prep-pack" data-offer="A" data-magnet="prep-kit-buy" data-src="growth-check-results" style="display:inline-block;padding:.8rem 1.4rem;border-radius:8px;background:#1B4A3E;color:#fff;font-weight:600;font-size:1rem;text-decoration:none;border:0;">Get the Doctor Visit Prep Pack, $29</a>
-      <p style="margin:.75rem 0 0;color:#6B777E;font-size:.84rem;line-height:1.5;">Fillable PDF, instant download, 30-day money-back guarantee. It organizes what you bring; it doesn’t diagnose anything or change how tall he grows.</p>
+      <a id="rOfferBtn" href="https://thegrowthpathapp.gumroad.com/l/height-outlook?wanted=true" data-offer="HO" data-offer-value="19" data-offer-name="Height Outlook" data-src="growth-check-results" style="display:inline-block;padding:.8rem 1.4rem;border-radius:8px;background:#1B4A3E;color:#fff;font-weight:600;font-size:1rem;text-decoration:none;border:0;">Get his full Height Outlook, $19</a>
+      <p style="margin:.75rem 0 0;color:#6B777E;font-size:.84rem;line-height:1.5;">Opens right after checkout, ready to print or save as a PDF. 30-day money-back guarantee. It explains his numbers and what to watch; it doesn&rsquo;t diagnose anything or change how tall he grows.</p>
     </aside>
     <!-- /tgp-results-offer-v1 -->
 
@@ -798,15 +798,16 @@ function showSummary(r, pctRounded, emailed) {
     const h = cmDisplay(state.childCm), a = state.age;
     let head, lead;
     if (pctBand === 'under10') {
-      head = 'He’s in the band doctors watch more closely. Make his next checkup count.';
-      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. What his pediatrician needs is the trend, the family history and your questions in one place, so the few minutes you get go to what matters for him.';
+      head = 'He’s in the band doctors watch more closely. See what his numbers mean.';
+      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. The Height Outlook turns it into his likely adult range, the signs to watch for and a clear guide to when a doctor visit is worth it.';
     } else if (pctBand === '10to24') {
-      head = 'On the shorter side? Walk into his next checkup with the full picture.';
-      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. Whether he’s holding his line or slipping is what tells his doctor the most, and it’s easy to forget the details in the room.';
+      head = 'On the shorter side? See how tall he’s likely to end up.';
+      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. The Height Outlook puts his range, his chart and the late-bloomer signs in one printable report built from his numbers.';
     } else {
-      head = 'Still worried he’s shorter than his friends? Get clear answers at his next checkup.';
-      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. If his height keeps coming up at home or on the team, bring his history and your questions so you leave the visit with clear answers.';
+      head = 'Still wondering how tall he’ll be? Get his full Height Outlook.';
+      lead = 'Today’s check is one snapshot: ' + h + ' at ' + a + '. The Height Outlook gives you his likely adult range, what to expect at his age and what actually helps.';
     }
+    try { localStorage.setItem('tgp_ho', JSON.stringify({ age: state.age, cm: state.childCm, momCm: state.momCm || null, dadCm: state.dadCm || null, t: Date.now(), src: 'growth-check' })); } catch(e){}
     document.getElementById('rOfferHead').textContent = head;
     document.getElementById('rOfferLead').textContent = lead;
     card.setAttribute('data-offer-band', pctBand);
@@ -911,6 +912,6 @@ function showSummary(r, pctRounded, emailed) {
 
 <!-- tgp-fbq-kit-click-v1 -->
 <script src="/assets/tgp-share.js"></script>
-<script src="/assets/tgp-offer.js?v=2" defer></script>
+<script src="/assets/tgp-offer.js?v=3" defer></script>
 </body>
 </html>
