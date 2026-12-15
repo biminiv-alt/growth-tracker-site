@@ -1,4 +1,4 @@
-/* tgp-engage-v1: quick height check, measure-again reminder, saved last check, guide feedback.
+/* tgp-engage-v1 (v8 Dec 15: quick-check results also link to the free Height Outlook check, prefilled): quick height check, measure-again reminder, saved last check, guide feedback.
    Runs on guide pages. Everything stays in the visitor's browser (localStorage); nothing is sent anywhere
    except anonymous Google Analytics events. */
 (function(){
@@ -30,7 +30,7 @@
   '.tgpe select,.tgpe input{font:inherit;font-size:16px;padding:.55rem .6rem;border:1px solid #C9D3CE;border-radius:9px;background:#fff;color:#1a2e26;box-sizing:border-box}'+
   '.tgpe input{width:4.6rem}'+
   '@media (max-width:560px){.tgpe .row select{flex:1 1 100%}.tgpe .row input{flex:1 1 0;width:auto;min-width:0}.tgpe .row .go{flex:1 1 0}}'+
-  '.tgpe button,.tgpe .btn{font:inherit;font-size:.95rem;font-weight:600;padding:.6rem 1.05rem;border-radius:9px;border:0;background:#1B4A3E;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}'+
+  '.tgpe button,.tgpe .btn{font:inherit;font-size:.95rem;font-weight:600;padding:.6rem 1.05rem;border-radius:9px;border:0;background:#1B4A3E;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}.tgpe .btn2{display:inline-block;margin:.5rem 0 0 .5rem;font-size:.95rem;font-weight:600;padding:.55rem 1rem;border-radius:9px;border:1.5px solid #1B4A3E;color:#1B4A3E;background:#fff;text-decoration:none}@media(max-width:520px){.tgpe .btn2{margin-left:0}}'+
   '.tgpe .ghost{background:#fff;color:#1B4A3E;border:1px solid #1B4A3E}'+
   '.tgpe .res{display:none;margin-top:.9rem;padding-top:.9rem;border-top:1px solid #D9E3DE}'+
   '.tgpe .res.on{display:block}'+
@@ -143,9 +143,11 @@
         '<div class="bar"><span class="dot" style="left:'+Math.max(2,Math.min(98,p))+'%"></span></div>'+change+
         '<div class="prev" style="border-style:solid;background:#fff"><b>This is his percentile only.</b> The free Growth Summary adds his family-height range from both parents’ heights, what his number means for his age, and what to track and ask at his next pediatrician visit. His age and height are already filled in; enter your email at the end to get it.</div>'+
         '<a class="btn" data-tgpe="gc2" href="/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'">Get his full Growth Summary</a>'+
+        '<a class="btn2" data-tgpe-ho="1" href="/height-outlook/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_campaign=height-outlook&utm_content='+encodeURIComponent(path)+'">See his likely adult height range (no email)</a>'+
         links+'<div style="margin-top:.4rem">'+reminderHtml()+'</div>'+
         '<p class="small">One measurement is a snapshot. The trend over 6 to 12 months tells you far more. Based on CDC growth charts. Not medical advice.</p>';
       res.classList.add('on'); wireReminder(res);
+      var ho=res.querySelector('[data-tgpe-ho]'); if(ho) ho.addEventListener('click',function(){ ev('quick_check_to_height_outlook',{page:path,age:age,percentile:pr}); });
       var gl=res.querySelectorAll('[data-tgpe]'); for(var k=0;k<gl.length;k++) gl[k].addEventListener('click',function(){ ev('quick_check_to_growth_check',{page:path,age:age}); });
       save({age:age, cm:Math.round(cm*10)/10, p:Math.round(p*10)/10, t:Date.now()});
       ev('quick_check_complete',{page:path, age:age, percentile:pr, returning: prev?1:0});
