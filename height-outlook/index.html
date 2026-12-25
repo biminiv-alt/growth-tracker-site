@@ -72,6 +72,19 @@ button.primary:hover,a.primary:hover{background:var(--terra-700)}
 .pay ul{list-style:none;margin:.6rem 0 1rem;padding:0}
 .pay li{padding:.32rem 0 .32rem 1.6rem;position:relative;font-size:.97rem;color:#33434A}
 .pay li:before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:700}
+.peek{background:#fff;border:1px solid #E5E1D8;border-radius:12px;padding:.9rem .95rem;margin:.9rem 0}
+.peek-label{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A6D3B;margin-bottom:.5rem}
+.peek-chart{position:relative;border-radius:8px;overflow:hidden;border:1px solid #EEE7DA}
+.peek-chart svg{display:block;width:100%;height:auto}
+.peek-chart:after{content:"Preview";position:absolute;top:.5rem;right:.6rem;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A6D3B;background:#FBF8F2;padding:.15rem .4rem;border-radius:4px}
+.peek-cap{font-size:.85rem;color:#4a5d55;margin:.5rem 0 .7rem}
+.peek-quote{border-left:3px solid #C9A25F;padding:.15rem 0 .15rem .7rem;margin:.6rem 0;font-size:.93rem;color:#33434A}
+.peek-k{display:block;font-size:.78rem;font-weight:600;color:#6B777E;margin-bottom:.15rem}
+.cmp{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0 .2rem}
+.cmp th{font-size:.78rem;text-align:center;color:#6B777E;font-weight:600;padding:.3rem .2rem}
+.cmp td{border-top:1px solid #EEE7DA;padding:.45rem .3rem;color:#33434A}
+.cmp td:nth-child(2),.cmp td:nth-child(3){text-align:center;width:4.2rem;font-weight:600}
+.cmp td:nth-child(3){color:#1B4A3E}
 .price{font-family:Fraunces,Georgia,serif;font-size:1.6rem;color:var(--sage-900)}
 .small{font-size:.82rem;color:#6B777E;line-height:1.5}
 .disclaimer{font-size:.78rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1rem;line-height:1.5}
@@ -142,17 +155,29 @@ a{color:var(--green)}
     </div>
 
     <aside class="pay" id="paywall">
-      <div class="eyebrow" style="margin-bottom:.35rem">Go deeper on his result</div>
+      <div class="eyebrow" style="margin-bottom:.35rem">Your free result is the headline</div>
       <h2 id="payHead">See his full Height Outlook</h2>
-      <p style="font-size:.97rem;color:#33434A" id="payLead">The range is the headline. The full Height Outlook explains it for <strong>his</strong> age and numbers, and tells you exactly what to watch next.</p>
-      <ul>
-        <li><strong>What his range means</strong> and why it's a range, with the two methods behind it</li>
-        <li><strong>Growth-spurt signs</strong> to watch at his age, plus the <strong>late-bloomer checklist</strong></li>
-        <li><strong>What actually helps</strong> (sleep, food, activity) and what doesn't (pills, gummies, stretching)</li>
-        <li><strong>When it's worth a doctor visit</strong>, with the questions to ask and a one-page brief to hand over</li>
-        <li><strong>Printable growth chart</strong> with his point plotted, and a 3-month measuring log</li>
-      </ul>
-      <div style="display:flex;align-items:baseline;gap:.6rem;margin-bottom:.7rem"><span class="price">$19</span><span class="small">one time, not a subscription</span></div>
+      <p style="font-size:.97rem;color:#33434A" id="payLead">The full Height Outlook turns his numbers into a plan for his age: what to watch, what helps, and when it's worth calling his doctor.</p>
+      <div class="peek">
+        <div class="peek-label">A look inside his report</div>
+        <div class="peek-chart" id="peekChart" aria-label="Preview of his growth chart"></div>
+        <p class="peek-cap">His growth chart, built from your numbers. The dot is him today and the bar at 20 is his likely adult range. You print it and plot each new measurement.</p>
+        <div class="peek-quote"><span class="peek-k" id="peekAgeHead">What to expect at his age</span><span id="peekAgeText"></span></div>
+        <div class="peek-quote"><span class="peek-k">1 of the 10 questions to ask his doctor</span>&ldquo;Is he following his own curve, or has he crossed percentile lines?&rdquo;</div>
+      </div>
+      <table class="cmp" aria-label="What the free result and the full report include">
+        <thead><tr><th></th><th>Free</th><th>Full report</th></tr></thead>
+        <tbody>
+          <tr><td>Likely adult range, percentile, verdict</td><td>&#10003;</td><td>&#10003;</td></tr>
+          <tr><td>What his range means, and the two methods behind it</td><td>&ndash;</td><td>&#10003;</td></tr>
+          <tr><td>Printable growth chart with his point plotted</td><td>&ndash;</td><td>&#10003;</td></tr>
+          <tr><td>Growth-spurt signs and late-bloomer checklist</td><td>&ndash;</td><td>&#10003;</td></tr>
+          <tr><td>What helps, and what doesn't (pills, gummies, stretching)</td><td>&ndash;</td><td>&#10003;</td></tr>
+          <tr><td>When to see his doctor, 10 questions, one-page brief to hand over</td><td>&ndash;</td><td>&#10003;</td></tr>
+          <tr><td>How to measure him at home, plus a 3-month log</td><td>&ndash;</td><td>&#10003;</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;align-items:baseline;gap:.6rem;margin:.9rem 0 .7rem"><span class="price">$19</span><span class="small">one time, not a subscription</span></div>
       <a class="primary" id="buyBtn" href="#" rel="noopener">Get his full Height Outlook, $19</a>
       <p class="small" style="margin-top:.7rem">Opens right after checkout, on this device, ready to print or save as a PDF. 30-day money-back guarantee. It explains his numbers and what to watch; it doesn't diagnose anything or change how tall he grows.</p>
     </aside>
@@ -286,6 +311,12 @@ a{color:var(--green)}
     } else if (o.verdict === 'short_on_track') {
       $('payHead').textContent = 'See his full Height Outlook';
     } else { $('payHead').textContent = 'See his full Height Outlook'; }
+    try { $('peekChart').innerHTML = H.chartSvg(o); } catch(x){ $('peekChart').style.display = 'none'; }
+    var AGE = o.age <= 10 ? ['What to expect from 8 to 10','Before puberty, boys grow a steady 2 to 2.5 inches a year. Differences between friends at this age are mostly family genes and timing, and they shift a lot once puberty starts.']
+      : o.age <= 13 ? ['What to expect from 11 to 13','This is when height gaps between boys look biggest. Early starters shoot up first, and late starters can look small for a few years even though they’re growing normally.']
+      : o.age <= 16 ? ['What to expect from 14 to 16','Most boys are in or past their growth spurt now. Late bloomers may only be starting it, and can still grow several inches.']
+      : ['What to expect from 17 to 18','Most boys are close to adult height by now. Late bloomers can still add an inch or two, sometimes into their late teens.'];
+    $('peekAgeHead').textContent = AGE[0] + ' (from his report)'; $('peekAgeText').textContent = AGE[1];
     var u = CHECKOUT + '?wanted=true';
     $('buyBtn').href = u;
     $('form').style.display = 'none'; $('result').style.display = 'block';
