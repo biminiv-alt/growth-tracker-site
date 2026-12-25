@@ -300,7 +300,7 @@ a{color:var(--green)}
     $('rRange').textContent = H.ftIn(o.low) + ' to ' + H.ftIn(o.high);
     $('rRangeNote').textContent = 'Middle of the range: about ' + H.ftIn(o.center) + (o.hasFam ? '' : '. Add both parents’ heights for a tighter range.');
     var v = H.verdict[o.verdict];
-    $('rVerdict').textContent = v.label; $('rVerdict').className = 'verdict ' + v.tone;
+    $('rVerdict').textContent = ((o.verdict==='short_on_track'&&!o.hasFam)?'Shorter side for his age':v.label); $('rVerdict').className = 'verdict ' + v.tone;
     $('rVerdictText').textContent = v.text(o);
     $('rAge').textContent = o.age + ' (' + H.ftIn(o.cm) + ')';
     var p = Math.round(o.pct); $('rPct').textContent = H.ord(p);

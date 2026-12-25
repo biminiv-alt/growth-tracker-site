@@ -316,7 +316,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
     $('rIntro').textContent = 'Built from his numbers: age ' + o.age + ', ' + H.ftIn(o.cm) + ' tall' + (inp.momCm ? ', mom ' + H.ftIn(inp.momCm) : '') + (inp.dadCm ? ', dad ' + H.ftIn(inp.dadCm) : '') + '.';
     $('fRange').textContent = range; $('fMid').textContent = H.ftIn(o.center);
     $('fPct').textContent = H.ord(Math.round(o.pct)); $('fMph').textContent = o.hasFam ? H.ftIn(o.mph) : 'Needs both parents';
-    $('rVerdict').textContent = v.label; $('rVerdict').className = 'verdict ' + v.tone; $('rVerdictText').textContent = v.text(o);
+    $('rVerdict').textContent = ((o.verdict==='short_on_track'&&!o.hasFam)?'Shorter side for his age':v.label); $('rVerdict').className = 'verdict ' + v.tone; $('rVerdictText').textContent = v.text(o);
     $('mRange').textContent = 'His likely adult height is ' + range + ', with the middle around ' + H.ftIn(o.center) + '. Think of it as the zone most boys with his numbers end up in, not a promise. Some boys land outside it, especially very early or very late bloomers.';
     $('mMph').innerHTML = o.hasFam ? '<strong>Family height (mid-parental):</strong> add both parents’ heights, add 5 inches for a boy, and halve it. For your family that’s about <strong>' + H.ftIn(o.mph) + '</strong>. Genes are the biggest single factor in adult height.' : '<strong>Family height (mid-parental):</strong> needs both parents’ heights. Add them if you can find out; it’s the strongest single clue and it narrows the range.';
     $('mProj').innerHTML = '<strong>His current percentile:</strong> he’s at about the ' + H.ord(Math.round(o.pct)) + ' percentile now. A man at that same percentile would be about <strong>' + H.ftIn(o.proj) + '</strong>.';
