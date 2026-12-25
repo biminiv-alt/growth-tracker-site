@@ -188,7 +188,8 @@ a{color:var(--green)}
       <p style="font-size:.95rem;color:#33434A">No calculator can tell you his exact adult height. We combine two standard methods: the family-height (mid-parental) estimate from both parents, and where his current percentile would put him as an adult. Boys who hit puberty late often land above the percentile estimate, and timing matters most between 11 and 15. That's why the range is a few inches wide.</p>
     </div>
 
-    <div class="card" id="emailCard">
+    <!-- emailCard hidden Dec 25 2026: joins the Growth Check Kit form, whose welcome emails are about the Growth Check. Show again once a separate Height Outlook list exists. -->
+    <div class="card" id="emailCard" hidden style="display:none">
       <h2 style="font-size:1.1rem">Email me his result</h2>
       <p style="font-size:.93rem;color:#33434A;margin-bottom:.6rem">Get today's numbers in your inbox so you can compare next time, plus a few practical emails on boys' growth. Unsubscribe anytime.</p>
       <form id="emailForm" class="row" novalidate><input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address"><button type="submit" class="primary" style="width:auto;padding:.8rem 1rem;font-size:.95rem">Send</button></form>
