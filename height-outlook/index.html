@@ -188,8 +188,8 @@ a{color:var(--green)}
       <p style="font-size:.95rem;color:#33434A">No calculator can tell you his exact adult height. We combine two standard methods: the family-height (mid-parental) estimate from both parents, and where his current percentile would put him as an adult. Boys who hit puberty late often land above the percentile estimate, and timing matters most between 11 and 15. That's why the range is a few inches wide.</p>
     </div>
 
-    <!-- emailCard hidden Dec 25 2026: joins the Growth Check Kit form, whose welcome emails are about the Growth Check. Show again once a separate Height Outlook list exists. -->
-    <div class="card" id="emailCard" hidden style="display:none">
+    <!-- emailCard: Kit tags tgp-ho-shorter-16-under (27862606) / tgp-ho-other (27862607) -> TGP Height Outlook result sequences (Dec 26 2026) -->
+    <div class="card" id="emailCard">
       <h2 style="font-size:1.1rem">Email me his result</h2>
       <p style="font-size:.93rem;color:#33434A;margin-bottom:.6rem">Get today's numbers in your inbox so you can compare next time, plus a few practical emails on boys' growth. Unsubscribe anytime.</p>
       <form id="emailForm" class="row" novalidate><input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address"><button type="submit" class="primary" style="width:auto;padding:.8rem 1rem;font-size:.95rem">Send</button></form>
@@ -357,10 +357,11 @@ a{color:var(--green)}
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { er.textContent = 'Please enter a valid email, like name@example.com.'; return; }
     busy = true; er.textContent = 'Sending...';
     var o = last, range = H.ftIn(o.low) + ' to ' + H.ftIn(o.high);
-    fetch('https://api.convertkit.com/v3/forms/9896325/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    var seg = (Math.round(o.pct) < 25 && o.age <= 16) ? 'shorter16' : 'other', tagId = seg === 'shorter16' ? 27862606 : 27862607;
+    fetch('https://api.convertkit.com/v3/tags/' + tagId + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ api_key: '9JSd-76ZSveD4nbFfGu8ow', email: em, fields: { son_age: o.age, son_percentile: Math.round(o.pct), target_range: range, source: 'height-outlook-' + src } }) })
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
-    .then(function(x){ busy = false; if (x.ok && x.j && x.j.subscription) { er.style.color = '#1B4A3E'; er.textContent = 'Sent. Check your inbox (or Promotions) in a few minutes.'; $('emailForm').style.display = 'none'; ev('ho_email_result', { age: o.age, pct_band: o.band }, true); } else { er.textContent = 'That email didn’t go through. Please check it and try again.'; } })
+    .then(function(x){ busy = false; if (x.ok && x.j && x.j.subscription) { er.style.color = '#1B4A3E'; er.textContent = 'Sent. Check your inbox (or Promotions) in a few minutes.'; $('emailForm').style.display = 'none'; ev('ho_email_result', { age: o.age, pct_band: o.band, segment: seg }, true); } else { er.textContent = 'That email didn’t go through. Please check it and try again.'; } })
     .catch(function(){ busy = false; er.textContent = 'We couldn’t reach our email service. Please try again.'; });
   });
 })();
