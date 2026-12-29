@@ -23,7 +23,7 @@
     var page = box.getAttribute('data-page') || location.pathname.replace(/\//g,'');
     var fixedAge = box.getAttribute('data-age');
     var ages = ''; for (var a=8;a<=18;a++) ages += '<option value="'+a+'">'+a+' years old</option>';
-    box.innerHTML = '<h3>'+(box.getAttribute('data-title')||'See his numbers')+'</h3>'+
+    box.innerHTML = '<h3>'+(box.getAttribute('data-title')||'Everyone says he&#x27;ll grow. See his numbers.')+'</h3>'+
       '<p>'+(box.getAttribute('data-text')||'Enter his age and height. Add your heights on the next screen and see where he ranks and the adult height his numbers point to.')+'</p>'+
       '<form novalidate>'+(fixedAge?'':'<select aria-label="His age" name="age"><option value="">His age</option>'+ages+'</select>')+
       '<input type="number" name="ft" inputmode="numeric" min="3" max="7" placeholder="ft" aria-label="His height, feet">'+
