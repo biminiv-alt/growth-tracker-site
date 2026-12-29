@@ -23,12 +23,12 @@
     var page = box.getAttribute('data-page') || location.pathname.replace(/\//g,'');
     var fixedAge = box.getAttribute('data-age');
     var ages = ''; for (var a=8;a<=18;a++) ages += '<option value="'+a+'">'+a+' years old</option>';
-    box.innerHTML = '<h3>'+(box.getAttribute('data-title')||'How tall is he likely to end up?')+'</h3>'+
-      '<p>'+(box.getAttribute('data-text')||'Enter his age and height. The free Height Outlook adds your heights and shows his likely adult height range in about a minute.')+'</p>'+
+    box.innerHTML = '<h3>'+(box.getAttribute('data-title')||'See his numbers')+'</h3>'+
+      '<p>'+(box.getAttribute('data-text')||'Enter his age and height. Add your heights on the next screen and see where he ranks and the adult height his numbers point to.')+'</p>'+
       '<form novalidate>'+(fixedAge?'':'<select aria-label="His age" name="age"><option value="">His age</option>'+ages+'</select>')+
       '<input type="number" name="ft" inputmode="numeric" min="3" max="7" placeholder="ft" aria-label="His height, feet">'+
       '<input type="number" name="in" inputmode="decimal" min="0" max="11.5" step="0.5" placeholder="in" aria-label="His height, inches">'+
-      '<button type="submit">See his range</button></form>'+
+      '<button type="submit">Show me his numbers</button></form>'+
       '<small>Free, no email needed. CDC growth charts. A range, not a promise.</small>';
     var f = box.querySelector('form');
     f.addEventListener('submit', function(e){

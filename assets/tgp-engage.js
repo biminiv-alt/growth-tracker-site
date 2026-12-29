@@ -63,7 +63,7 @@
     var ymd=function(x){ return x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0'); };
     var d2=new Date(d.getTime()+86400000);
     var title='Measure his height again (The Growth Path)';
-    var details='Same time of day, shoes off, heels against a wall. Then see if his percentile moved: https://thegrowthpath.app/growth-check/?utm_source=reminder&utm_medium=calendar';
+    var details='Same time of day, shoes off, heels against a wall. Then see if his percentile moved: https://thegrowthpath.app/height-outlook/?utm_source=reminder&utm_medium=calendar';
     var g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+ymd(d)+'/'+ymd(d2)+'&details='+encodeURIComponent(details);
     return '<p style="margin:.2rem 0 .5rem;font-weight:600;color:#1B4A3E">Growth shows up over months, not in one number.</p>'+
       '<p style="margin:0 0 .6rem">Set a reminder to measure him again in 3 months and see if his percentile holds.</p>'+
@@ -81,7 +81,7 @@
       var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Growth Path//Reminder//EN','BEGIN:VEVENT',
         'UID:tgp-'+Date.now()+'@thegrowthpath.app','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd,
         'SUMMARY:Measure his height again (The Growth Path)',
-        'DESCRIPTION:Same time of day\\, shoes off\\, heels against a wall. Then see if his percentile moved: https://thegrowthpath.app/growth-check/?utm_source=reminder&utm_medium=calendar',
+        'DESCRIPTION:Same time of day\\, shoes off\\, heels against a wall. Then see if his percentile moved: https://thegrowthpath.app/height-outlook/?utm_source=reminder&utm_medium=calendar',
         'BEGIN:VALARM','TRIGGER:PT9H','ACTION:DISPLAY','DESCRIPTION:Measure his height again','END:VALARM',
         'END:VEVENT','END:VCALENDAR'].join('\r\n');
       var blob=new Blob([ics],{type:'text/calendar'}); var u=URL.createObjectURL(blob);
@@ -125,7 +125,7 @@
       if(q>=75) msg='He is taller than about '+pr+' of every 100 boys his age.';
       else if(q>=25) msg='He is right in the normal middle range for his age.';
       else if(q>=10) msg='He is on the shorter side, still well within the normal range.';
-      else if(p>=3) msg='He is shorter than most boys his age. That is very often a late bloomer, or a boy who is short like his family. The Growth Check adds both parents’ heights to tell which.';
+      else if(p>=3) msg='He is shorter than most boys his age. That is very often a late bloomer, or a boy who is short like his family. Adding both parents’ heights helps tell which.';
       else msg='He is below the 3rd percentile. That is worth mentioning to his pediatrician, especially if he has dropped percentiles over time.';
       var change='';
       if(prev && prev.age<=age && Date.now()-prev.t>45*86400000){
@@ -140,14 +140,12 @@
       var res=box.querySelector('.res');
       res.innerHTML='<p class="big">'+ord(pr)+' percentile</p><p style="margin:0">'+ftin(cm)+' at age '+age+'. '+msg+'</p>'+
         '<div class="bar"><span class="dot" style="left:'+Math.max(2,Math.min(98,p))+'%"></span></div>'+change+
-        '<div class="prev" style="border-style:solid;background:#fff"><b>This is his percentile only.</b> The free Growth Summary adds his family-height range from both parents’ heights, what his number means for his age, and what to track and ask at his next pediatrician visit. His age and height are already filled in; enter your email at the end to get it.</div>'+
-        '<a class="btn" data-tgpe="gc2" href="/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'">Get his full Growth Summary</a>'+
-        '<a class="btn2" data-tgpe-ho="1" href="/height-outlook/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_campaign=height-outlook&utm_content='+encodeURIComponent(path)+'">See his likely adult height range (no email)</a>'+
+        '<div class="prev" style="border-style:solid;background:#fff"><b>Everyone says he’ll grow. See where his numbers point.</b> Add your heights and get the adult height range he’s heading for, and whether it’s time to ask his doctor. His age and height are already filled in. Free, no email.</div>'+
+        '<a class="btn" data-tgpe-ho="1" href="/height-outlook/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_campaign=height-outlook&utm_content='+encodeURIComponent(path)+'">Show me his numbers</a>'+
         links+'<div style="margin-top:.4rem">'+reminderHtml()+'</div>'+
         '<p class="small">One measurement is a snapshot. The trend over 6 to 12 months tells you far more. This counts him as '+age+'½, the middle of the year, so charts for his exact birthday can read a little higher. Based on CDC growth charts. Not medical advice.</p>';
       res.classList.add('on'); wireReminder(res);
       var ho=res.querySelector('[data-tgpe-ho]'); if(ho) ho.addEventListener('click',function(){ ev('quick_check_to_height_outlook',{page:path,age:age,percentile:pr}); });
-      var gl=res.querySelectorAll('[data-tgpe]'); for(var k=0;k<gl.length;k++) gl[k].addEventListener('click',function(){ ev('quick_check_to_growth_check',{page:path,age:age}); });
       save({age:age, cm:Math.round(cm*10)/10, p:Math.round(p*10)/10, t:Date.now()});
       ev('quick_check_complete',{page:path, age:age, percentile:pr, returning: prev?1:0});
     });
@@ -198,7 +196,7 @@
       flags:[['slow','He has grown under 2 inches in the last year, before puberty'],['drop','He has been dropping percentile lines over time'],['none14','He is past 14 with no signs of puberty']],
       result:function(t){
         if (t.indexOf('slow')>=0||t.indexOf('drop')>=0||t.indexOf('none14')>=0) return ['Worth raising with his pediatrician','The guide lists these as signs to ask about a pediatric endocrinologist referral rather than wait and see.','doc'];
-        if (t.length>=2) return ['That matches the late bloomer pattern','Short but growing normally, often with a family history. The Growth Check uses both parents’ heights to show where he is likely headed.'];
+        if (t.length>=2) return ['That matches the late bloomer pattern','Short but growing normally, often with a family history. The free height check uses both parents’ heights to show where he is likely headed.'];
         return ['Not enough to tell yet','The key is steady growth. Measure him now and again in three months, and ask dad’s side when they grew.']; } }
   };
   function checklist(){
@@ -223,13 +221,13 @@
       var r=L.result(t), out=root.querySelector('.res');
       var last=load(), q='';
       if (last && last.age && last.cm){ var tot=last.cm/2.54, f=Math.floor(tot/12), n=Math.round(tot-f*12); if(n>=12){f++;n=0;} q='age='+last.age+'&ft='+f+'&in='+n+'&'; }
-      var gc='/growth-check/?'+q+'utm_source=checklist-'+key+'&utm_medium=onsite&utm_content='+encodeURIComponent(path);
+      var gc='/height-outlook/?'+q+'utm_source=checklist-'+key+'&utm_medium=onsite&utm_content='+encodeURIComponent(path);
       out.innerHTML='<p class="big" style="font-size:1.2rem">'+r[0]+'</p><p>'+r[1]+'</p>'+
         (r[2]==='doc'?'<p><a href="/when-to-see-pediatric-endocrinologist-growth/">When to see a pediatric endocrinologist about growth</a></p>':'')+
-        '<p><a class="btn" data-tgpe="clgc" href="'+gc+'">Take the free Growth Check</a></p>'+reminderHtml()+
+        '<p><a class="btn" data-tgpe="clgc" href="'+gc+'">Show me his numbers</a></p>'+reminderHtml()+
         '<p class="small">Parent education, not medical advice. If you are worried, ask his pediatrician.</p>';
       out.classList.add('on'); wireReminder(out);
-      out.querySelector('[data-tgpe="clgc"]').addEventListener('click',function(){ ev('checklist_to_growth_check',{list:key,page:path}); });
+      out.querySelector('[data-tgpe="clgc"]').addEventListener('click',function(){ ev('checklist_to_height_outlook',{list:key,page:path}); });
       if (track) ev('checklist_complete',{list:key,page:path,ticked:t.length,result:r[0]});
     }
     root.querySelector('button.go').addEventListener('click',function(){ show(true); });
@@ -244,21 +242,21 @@
     var last=load(), href, txt;
     if (last && last.age && last.cm){
       var tot=last.cm/2.54, f=Math.floor(tot/12), i=Math.round(tot-f*12); if(i>=12){f++;i=0;}
-      href='/growth-check/?age='+last.age+'&ft='+f+'&in='+i+'&utm_source=sticky&utm_medium=onsite&utm_content='+encodeURIComponent(path);
-      txt='<b>See his likely adult height</b>His numbers are already filled in';
+      href='/height-outlook/?age='+last.age+'&ft='+f+'&in='+i+'&utm_source=sticky&utm_medium=onsite&utm_content='+encodeURIComponent(path);
+      txt='<b>Everyone says he’ll grow.</b>See his numbers. Already filled in';
     } else {
-      href='/growth-check/?utm_source=sticky&utm_medium=onsite&utm_content='+encodeURIComponent(path);
-      txt='<b>Is he on track for his age?</b>Free 2-minute Growth Check';
+      href='/height-outlook/?utm_source=sticky&utm_medium=onsite&utm_content='+encodeURIComponent(path);
+      txt='<b>Everyone says he’ll grow.</b>See his numbers, free in 60 seconds';
     }
-    var bar=el('div',{'class':'tgpe-sb','role':'complementary','aria-label':'Growth Check'},
-      '<span class="t">'+txt+'</span><a class="go" href="'+href+'">Check now</a><button class="x" type="button" aria-label="Close">&times;</button>');
+    var bar=el('div',{'class':'tgpe-sb','role':'complementary','aria-label':'Free height check'},
+      '<span class="t">'+txt+'</span><a class="go" href="'+href+'">Show me</a><button class="x" type="button" aria-label="Close">&times;</button>');
     document.body.appendChild(bar);
     var shown=false, closed=false, t0=Date.now();
     function inView(sel){ var n=document.querySelectorAll(sel); for(var k=0;k<n.length;k++){ var r=n[k].getBoundingClientRect(); if(r.bottom>0 && r.top<window.innerHeight) return true; } return false; }
     function upd(){
       if(closed) return;
       var h=document.documentElement, y=window.scrollY, H=Math.max(1,h.scrollHeight-window.innerHeight), frac=y/H;
-      var want = y>500 && frac<0.92 && (Date.now()-t0>8000 || frac>0.25) && !inView('.tgpe, .inline-cta, .tgp-kit-link, form, input:focus, footer');
+      var want = y>500 && frac<0.92 && (Date.now()-t0>8000 || frac>0.25) && !inView('.tgpe, .inline-cta, .tgp-offer, .next-step-card, .cta-box, .tgp-ho-mini, .tgp-kit-link, form, input:focus, footer');
       if(want!==shown){ shown=want; bar.classList.toggle('on',want); if(want && !bar.__seen){ bar.__seen=1; ev('sticky_view',{page:path}); } }
     }
     window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); setInterval(upd,2000);

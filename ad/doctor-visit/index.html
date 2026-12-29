@@ -9,7 +9,7 @@
 <!-- Meta ad page, built from /height-outlook/ by gen_ad_pages.py. Unlinked, not in the sitemap. -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Walk into his appointment with his numbers" />
-<meta property="og:description" content="His percentile today, his likely adult height range and whether he's on track. Free, no email needed." />
+<meta property="og:description" content="Where he ranks against boys his age and the adult height his numbers point to. Free, 60 seconds, no email." />
 <meta property="og:site_name" content="The Growth Path" />
 <!-- his age and height arrive in the address from the guide pages: read them, then clean the address before analytics or the pixel load -->
 <script>(function(){try{var u=new URL(location.href),s=u.searchParams;if(s.has('age')||s.has('ft')||s.has('in')){window.tgpPrefill={age:s.get('age'),ft:s.get('ft'),'in':s.get('in')};['age','ft','in'].forEach(function(k){s.delete(k)});history.replaceState(null,'',u.href);}}catch(e){}})();</script>
@@ -156,8 +156,8 @@ a{color:var(--green)}
     </div>
 
     <aside class="pay" id="paywall">
-      <div class="eyebrow" style="margin-bottom:.35rem">You've got his number. Now what?</div>
-      <h2 id="payHead">Know what to watch for next, before you're worried about it.</h2>
+      <div class="eyebrow" style="margin-bottom:.35rem">His full report</div>
+      <h2 id="payHead">Now you have his numbers. Here's what to do about them.</h2>
       <p style="font-size:.97rem;color:#33434A" id="payLead">His full report turns today's numbers into something you can hand over. A one-page brief for his doctor. 10 questions to ask before you leave the room. His growth chart with today's height on it. And 6 patterns that mean stop waiting and call.</p>
       <div class="peek">
         <div class="peek-label">A look inside his report</div>
@@ -272,11 +272,6 @@ a{color:var(--green)}
     var p = Math.round(o.pct); $('rPct').textContent = H.ord(p);
     $('rPctPlain').textContent = p >= 50 ? 'He’s taller than about ' + p + ' in 100 boys his age.' : 'About ' + (100 - p) + ' in 100 boys his age are taller than him right now.';
     $('rMark').style.left = ((Math.max(5, Math.min(95, o.pct)) - 5) / 90 * 100) + '%';
-    if (o.verdict === 'watch_low' || o.verdict === 'watch_gap') {
-      $('payHead').textContent = 'Don’t walk into that appointment empty-handed.';
-    } else if (o.verdict === 'short_on_track') {
-      $('payHead').textContent = 'Is he a late bloomer? Here’s exactly what to look for.';
-    } else { $('payHead').textContent = 'Know what to watch for next, before you’re worried about it.'; }
     if (o.verdict !== 'watch_low' && o.verdict !== 'watch_gap') $('payHead').textContent = "Don't leave the room without answers.";
     try { $('peekChart').innerHTML = H.chartSvg(o); } catch(x){ $('peekChart').style.display = 'none'; }
     var AGE = o.age <= 10 ? ['What to expect from 8 to 10','Before puberty, boys grow a steady 2 to 2.5 inches a year. Differences between friends at this age are mostly family genes and timing, and they shift a lot once puberty starts.']

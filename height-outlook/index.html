@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://thegrowthpath.app/height-outlook/" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="How tall will my son be? Free height predictor for boys" />
-<meta property="og:description" content="His percentile today, his likely adult height range and whether he's on track. Free, no email needed." />
+<meta property="og:title" content="Everyone says he'll grow. See his numbers." />
+<meta property="og:description" content="Where he ranks against boys his age and the adult height his numbers point to. Free, 60 seconds, no email." />
 <meta property="og:url" content="https://thegrowthpath.app/height-outlook/" />
 <meta property="og:site_name" content="The Growth Path" />
 <!-- his age and height arrive in the address from the guide pages: read them, then clean the address before analytics or the pixel load -->
@@ -112,10 +112,9 @@ a{color:var(--green)}
   <nav class="topnav"><a class="brand" href="/">The Growth Path</a><a class="nl" href="/articles/">Guides</a></nav>
 
   <section id="form">
-    <div class="eyebrow">Free Height Outlook &middot; 60 seconds</div>
-    <h1>How tall will he be? Stop guessing. See his likely adult height in 60 seconds.</h1>
-    <p class="lede">You see it in every team photo. You've searched it at midnight. And &ldquo;he'll grow&rdquo; is not an answer. Put in four numbers and get one: where he ranks against boys his age, the adult height his numbers point to, and a straight verdict on whether it's time to talk to his doctor.</p>
-    <p class="worry">The other boys shot up. He's still in last year's jeans. Is he just late, or is something off? You can't tell by looking at him. Start with his numbers.</p>
+    <div class="eyebrow">Free height check &middot; 60 seconds &middot; Boys 8 to 18</div>
+    <h1>Everyone says he'll grow. Nobody shows you the numbers.</h1>
+    <p class="lede">Put in his age, his height and yours. In 60 seconds you get where he ranks against boys his age, the adult height his numbers point to, and a straight verdict on whether it's time to ask his doctor.</p>
 
     <form class="card" id="hoForm" novalidate>
       <div class="field">
@@ -137,7 +136,7 @@ a{color:var(--green)}
         <div class="hint">Don't know one parent's height? Leave it blank; the range will just be wider.</div>
       </div>
       <div class="err" id="err"></div>
-      <button class="primary" type="submit">Show me his likely height</button>
+      <button class="primary" type="submit">Show me his numbers</button>
       <div class="trust"><span>Free</span><span>No email</span><span>The same CDC growth charts pediatricians use</span></div>
     </form>
   </section>
@@ -160,8 +159,8 @@ a{color:var(--green)}
     </div>
 
     <aside class="pay" id="paywall">
-      <div class="eyebrow" style="margin-bottom:.35rem">You've got his number. Now what?</div>
-      <h2 id="payHead">Know what to watch for next, before you're worried about it.</h2>
+      <div class="eyebrow" style="margin-bottom:.35rem">His full report</div>
+      <h2 id="payHead">Now you have his numbers. Here's what to do about them.</h2>
       <p style="font-size:.97rem;color:#33434A" id="payLead">A range tells you where he's heading. It doesn't tell you what to do about it. His full report does. His growth chart with today's height on it. 8 signs his growth spurt is coming or already here. 6 signs he may be a late bloomer. 6 patterns that mean stop waiting and call. 10 questions to ask when you get there, and a one-page brief to put in the doctor's hand.</p>
       <div class="peek">
         <div class="peek-label">A look inside his report</div>
@@ -256,7 +255,7 @@ a{color:var(--green)}
     <h2>Average height by age for boys</h2>
     <p class="agelinks"><a href="/average-height-8-year-old-boy/">8</a> <a href="/average-height-9-year-old-boy/">9</a> <a href="/average-height-10-year-old-boy/">10</a> <a href="/average-height-11-year-old-boy/">11</a> <a href="/average-height-12-year-old-boy/">12</a> <a href="/average-height-13-year-old-boy/">13</a> <a href="/average-height-14-year-old-boy/">14</a> <a href="/average-height-15-year-old-boy/">15</a> <a href="/average-height-16-year-old-boy/">16</a> <a href="/average-height-17-year-old-boy/">17</a> <a href="/average-height-18-year-old-boy/">18</a></p>
     <p style="font-size:.95rem">Related tools: <a href="/height-percentile-calculator/">height percentile calculator</a> &middot; <a href="/family-height-calculator/">family height calculator</a> &middot; <a href="/late-bloomer-checklist-boys/">late-bloomer checklist</a></p>
-    <div class="card" style="margin-top:1.6rem"><h2>The number his doctor needs most is the one you haven't written down.</h2><p>How fast he's growing takes two measurements, about six months apart. You can't go back and take the first one. Take it today.</p><a class="primary" href="#top" id="backToCheck">Get his numbers now</a></div>
+    <div class="card" style="margin-top:1.6rem"><h2>Everyone says he'll grow. Nobody shows you the numbers.</h2><p>How fast he's growing takes two measurements, about six months apart. You can't go back and take the first one. Take it today.</p><a class="primary" href="#top" id="backToCheck">Show me his numbers</a></div>
   </section>
 
   <p class="disclaimer">The Height Outlook is parent education, not medical advice or a diagnosis. Percentiles use CDC 2000 stature-for-age data for boys, at the middle of the year of his age. The likely range averages the mid-parental height ((dad + mom + 13 cm) / 2) and the adult height at his current percentile, plus or minus about 3 inches (wider at puberty ages or when a parent's height is missing). Some boys end up outside it. If you're worried about his growth, talk to his pediatrician.</p>
@@ -317,11 +316,6 @@ a{color:var(--green)}
     var p = Math.round(o.pct); $('rPct').textContent = H.ord(p);
     $('rPctPlain').textContent = p >= 50 ? 'He’s taller than about ' + p + ' in 100 boys his age.' : 'About ' + (100 - p) + ' in 100 boys his age are taller than him right now.';
     $('rMark').style.left = ((Math.max(5, Math.min(95, o.pct)) - 5) / 90 * 100) + '%';
-    if (o.verdict === 'watch_low' || o.verdict === 'watch_gap') {
-      $('payHead').textContent = 'Don’t walk into that appointment empty-handed.';
-    } else if (o.verdict === 'short_on_track') {
-      $('payHead').textContent = 'Is he a late bloomer? Here’s exactly what to look for.';
-    } else { $('payHead').textContent = 'Know what to watch for next, before you’re worried about it.'; }
     try { $('peekChart').innerHTML = H.chartSvg(o); } catch(x){ $('peekChart').style.display = 'none'; }
     var AGE = o.age <= 10 ? ['What to expect from 8 to 10','Before puberty, boys grow a steady 2 to 2.5 inches a year. Differences between friends at this age are mostly family genes and timing, and they shift a lot once puberty starts.']
       : o.age <= 13 ? ['What to expect from 11 to 13','This is when height gaps between boys look biggest. Early starters shoot up first, and late starters can look small for a few years even though they’re growing normally.']
