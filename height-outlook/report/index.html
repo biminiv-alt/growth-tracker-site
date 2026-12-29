@@ -121,7 +121,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
     </section>
 
     <section class="card">
-      <h2>What his range means</h2>
+      <h2>What his range is really telling you</h2>
       <p id="mRange"></p>
       <h3>The two methods behind it</h3>
       <ul class="list">
@@ -136,7 +136,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
       <h2>His growth chart</h2>
       <p>The lines show where boys fall on the CDC charts from age 8 to 20 (3rd to 97th percentile). The dot is him today; the shaded bar at 20 is his likely adult range.</p>
       <div id="chart"></div>
-      <p class="small" style="margin-top:.5rem">Plot each new measurement by hand on the printed copy. A boy following his own line, at any percentile, is growing normally. Dropping across two of the main lines is worth a doctor's look.</p>
+      <p class="small" style="margin-top:.5rem">Plot each new measurement by hand on the printed copy. A boy who holds his line is usually growing the way he should. If he drops across two of these lines, stop watching and call.</p>
     </section>
 
     <section class="card">
@@ -161,7 +161,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
     </section>
 
     <section class="card">
-      <h2>Late-bloomer checklist</h2>
+      <h2>Is he a late bloomer? Count the signs.</h2>
       <p>Many shorter boys are late bloomers (doctors call it constitutional delay of growth and puberty). They grow at a normal speed, just on a later schedule, and usually reach a normal adult height for their family. The more of these that fit, the more his pattern looks like a late bloomer's. Only his doctor can confirm it.</p>
       <ul class="check">
         <li>He has been shorter than his friends for years, but grows a steady amount each year.</li>
@@ -175,7 +175,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
     </section>
 
     <section class="card">
-      <h2>What actually helps, and what doesn't</h2>
+      <h2>What's worth your money, and what's a waste of it</h2>
       <p>Nothing you buy can push him past the height his genes allow. What you can do is make sure nothing holds him back from reaching it.</p>
       <div class="two">
         <div class="yes"><h3>Helps him reach his potential</h3>
@@ -196,7 +196,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
     </section>
 
     <section class="card pb">
-      <h2>When it's worth a doctor visit</h2>
+      <h2>When to stop waiting and call</h2>
       <div class="note" id="docPersonal"></div>
       <p>Pediatric guidance points to a few patterns that are worth a doctor's look rather than waiting. If any fit him, say so at the start of the visit, or call before the next checkup:</p>
       <ul class="list">
@@ -208,7 +208,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
         <li>He has other health worries too: ongoing stomach pain or diarrhea, weight loss or poor appetite, unusual tiredness, or headaches with vision changes.</li>
       </ul>
       <p class="small">If he seems persistently sad or withdrawn, or says things that worry you, tell his doctor. That matters as much as his height.</p>
-      <h3>Questions to ask</h3>
+      <h3>Don't leave the room without these answers</h3>
       <ul class="check">
         <li>What percentile is he on today, and where was he a year ago?</li>
         <li>How much did he grow in the last year, and is that normal for his age?</li>
@@ -257,17 +257,13 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
     </section>
 
     <section class="card">
-      <h2>Talking to him about it</h2>
+      <h2>What to say when he asks why he's the short one</h2>
       <div id="talk"></div>
     </section>
 
-    <section class="card noprint" id="trackCard" style="border:2px solid var(--terra-500);background:#FBF8F2">
-      <div class="eyebrow">Coming next</div>
-      <h2>Growth Tracking, $4.99 a month</h2>
-      <p>We remind you to measure every 3 months, plot it on his chart for you, and flag it if he drops a percentile line, so you know when a doctor visit is worth it.</p>
-      <p><strong>It isn't built yet.</strong> If you'd use it, join the waitlist. It's free, there's no charge now, and we'll email you once when it opens.</p>
-      <form id="trackForm" class="row" novalidate><input type="email" id="trackEmail" placeholder="you@example.com" autocomplete="email" aria-label="Email address"><button class="btn" type="submit">Join the waitlist</button></form>
-      <p class="small" id="trackMsg"></p>
+    <section class="card" style="border:2px solid var(--terra-500)">
+      <h2>Before you close this page: stand him against the wall and write down today's height.</h2>
+      <p>Then put a date six months out on the calendar. Those two numbers tell his doctor more than anything else in here.</p>
     </section>
 
     <section class="card">
@@ -276,7 +272,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
   </div>
 </main>
 
-<script src="/assets/tgp-ho.js?v=2"></script>
+<script src="/assets/tgp-ho.js?v=3"></script>
 <script>
 (function(){
   var H = window.TGPHO, $ = function(id){ return document.getElementById(id); };
@@ -313,7 +309,7 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
     var o = H.outlook(inp), v = H.verdict[o.verdict], range = H.ftIn(o.low) + ' to ' + H.ftIn(o.high);
     var today = new Date(), ds = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     $('rDate').textContent = ds;
-    $('rIntro').textContent = 'Built from his numbers: age ' + o.age + ', ' + H.ftIn(o.cm) + ' tall' + (inp.momCm ? ', mom ' + H.ftIn(inp.momCm) : '') + (inp.dadCm ? ', dad ' + H.ftIn(inp.dadCm) : '') + '.';
+    $('rIntro').textContent = 'These are his numbers, not an average boy’s. Read this page first, then do the one thing at the bottom of it today. Built from: age ' + o.age + ', ' + H.ftIn(o.cm) + ' tall' + (inp.momCm ? ', mom ' + H.ftIn(inp.momCm) : '') + (inp.dadCm ? ', dad ' + H.ftIn(inp.dadCm) : '') + '.';
     $('fRange').textContent = range; $('fMid').textContent = H.ftIn(o.center);
     $('fPct').textContent = H.ord(Math.round(o.pct)); $('fMph').textContent = o.hasFam ? H.ftIn(o.mph) : 'Needs both parents';
     $('rVerdict').textContent = ((o.verdict==='short_on_track'&&!o.hasFam)?'Shorter side for his age':v.label); $('rVerdict').className = 'verdict ' + v.tone; $('rVerdictText').textContent = v.text(o);
@@ -344,19 +340,6 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
 
   var saved = H.load();
   if (saved) build(saved); else $('entry').style.display = 'block';
-
-  var tbusy = false;
-  $('trackForm').addEventListener('submit', function(e){
-    e.preventDefault(); if (tbusy) return;
-    var em = $('trackEmail').value.trim().toLowerCase(), m = $('trackMsg');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { m.textContent = 'Please enter a valid email.'; return; }
-    tbusy = true; m.textContent = 'Adding you...';
-    H.ev('ho_tracking_interest', {});
-    fetch('https://api.convertkit.com/v3/forms/9896325/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ api_key: '9JSd-76ZSveD4nbFfGu8ow', email: em, fields: { source: 'ho-tracking-waitlist' } }) })
-      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
-      .then(function(x){ tbusy = false; if (x.ok && x.j && x.j.subscription) { m.textContent = 'You’re on the list. We’ll email you once when it opens.'; $('trackForm').style.display = 'none'; H.ev('ho_tracking_signup', {}); } else { m.textContent = 'That didn’t go through. Please check the email and try again.'; } })
-      .catch(function(){ tbusy = false; m.textContent = 'We couldn’t reach our email service. Please try again.'; });
-  });
 })();
 </script>
 </body>

@@ -60,14 +60,14 @@
   }
 
   var VERDICT = {
-    on_track: { label: 'On track', tone: 'good',
-      text: function (o) { return 'He is growing in a normal range for his age' + (o.hasFam ? ' and in line with your family heights' : '') + '. What matters from here is that he keeps following his own line on the chart.'; } },
-    short_on_track: { label: 'Shorter, but on track for your family', tone: 'good',
-      text: function (o) { return o.hasFam ? 'He is on the shorter side for his age, but his height fits what your two heights suggest. That pattern is common and usually means a normal adult height for your family.' : 'He is on the shorter side for his age. Without both parents’ heights we can’t tell if that fits your family; the trend over the next 6 to 12 months will tell you more.'; } },
-    watch_gap: { label: 'Worth watching', tone: 'watch',
-      text: function () { return 'He is tracking shorter than your family heights suggest. Late bloomers often look exactly like this and catch up, but it is the pattern worth measuring again in 3 to 6 months and mentioning at his next checkup.'; } },
-    watch_low: { label: 'Worth raising with his doctor', tone: 'watch',
-      text: function () { return 'He is in the shortest 3% for his age. Many boys here are healthy late bloomers or simply small like their family, but this is the band where pediatricians like to take a closer look. It is worth bringing up at his next visit.'; } }
+    on_track: { label: 'He’s in the normal range', tone: 'good',
+      text: function () { return 'If he looks small next to his friends, they may just have hit their growth spurt first.'; } },
+    short_on_track: { label: 'Short today, and right where your family’s heights put him', tone: 'good',
+      text: function (o) { return o.hasFam ? 'That’s common, and it usually means a normal adult height for your family. What would change that is falling off his line. You’ll only catch it if you’re measuring.' : 'He is on the shorter side for his age. Without both parents’ heights we can’t tell if that fits your family; the trend over the next 6 to 12 months will tell you more.'; } },
+    watch_gap: { label: 'Shorter than your family predicts', tone: 'watch',
+      text: function () { return 'His height today sits well below what your two heights point to. A late bloomer looks exactly like this. So does a boy who needs a closer look. Don’t guess which one he is. Measure him again in 3 months and put both numbers in front of his doctor.'; } },
+    watch_low: { label: 'Book the visit', tone: 'watch',
+      text: function () { return 'He’s in the shortest 3% of boys his age. Most short boys are healthy. But this is the line where doctors look closer, and you want that answer from a doctor, not from waiting. When the cause is a growth hormone problem, which is rare, the earlier it’s treated, the better his chance of a near-normal adult height.'; } }
   };
 
   // Growth chart SVG: CDC 3rd-97th percentile curves, ages 8-20, his point, and the likely adult range at 20.

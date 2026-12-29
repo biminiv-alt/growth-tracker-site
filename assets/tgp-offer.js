@@ -1,5 +1,5 @@
 /* tgp-offer-v1 (v3 Dec 14: data-offer-value / data-offer-name for the Height Outlook test; value 0 = free check link): offer blocks on guide pages (v2 Dec 7: optional data-offer-placement / -band / -age, used on Growth Check results). Sends anonymous Google Analytics events only:
-   offer_block_view (block scrolled into view), offer_click (Prep Pack button), offer_alt_click (Growth Check link).
+   offer_block_view (block scrolled into view), offer_click (offer button), offer_alt_click (Growth Check link).
    ?tgp_test=1 visitors are already excluded by the page's GA setup. */
 (function(){
   if (window.__tgpOffer) return; window.__tgpOffer = 1;
@@ -25,7 +25,7 @@
         if (!a) return;
         var p = base(box);
         if (a.hasAttribute('data-offer')) {
-          var val = a.hasAttribute('data-offer-value') ? parseFloat(a.getAttribute('data-offer-value')) : 29, nm = a.getAttribute('data-offer-name') || 'Prep Pack';
+          var val = a.hasAttribute('data-offer-value') ? parseFloat(a.getAttribute('data-offer-value')) : 19, nm = a.getAttribute('data-offer-name') || 'Height Outlook';
           p.offer = a.getAttribute('data-offer'); p.value = val; p.currency = 'USD'; p.transport_type = 'beacon';
           ev('offer_click', p);
           if (val > 0) { try { if (typeof fbq === 'function') fbq('trackCustom', 'KitInterest', { content_name: nm, source: p.page_slug }); } catch(x){} }
