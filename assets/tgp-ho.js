@@ -1,22 +1,25 @@
 /* tgp-ho-v1 (Dec 14, 2026): Height Outlook math + chart, shared by /height-outlook/ and its report page.
-   Percentile: CDC 2000 boys stature-for-age LMS (same table as the Growth Check), interpolated at mid-year (age + 0.5).
+   Percentile: CDC 2000 boys stature-for-age LMS at mid-year (age + 0.5). Every check on the site uses these same mid-year rows.
    Likely adult range: average of the mid-parental height (dad + mom + 13 cm) / 2 and the adult height at his
    current percentile (CDC adult mean 176.8 cm, SD about 7.2 cm). Range +/- 3 in, wider at puberty ages or without parents.
    Parent education only: an estimate, not a prediction or a diagnosis. */
 (function (w) {
-  var CDC = {
-    8: { L: 0.45, M: 127.6, S: 0.0461 }, 9: { L: 0.35, M: 132.9, S: 0.0463 }, 10: { L: 0.25, M: 138.1, S: 0.0468 },
-    11: { L: 0.20, M: 143.3, S: 0.0479 }, 12: { L: 0.20, M: 149.1, S: 0.0500 }, 13: { L: 0.20, M: 156.0, S: 0.0522 },
-    14: { L: 0.20, M: 163.2, S: 0.0523 }, 15: { L: 0.20, M: 169.0, S: 0.0503 }, 16: { L: 0.20, M: 173.5, S: 0.0472 },
-    17: { L: 0.20, M: 175.9, S: 0.0448 }, 18: { L: 0.20, M: 176.8, S: 0.0433 }, 19: { L: 0.20, M: 176.8, S: 0.0420 },
-    20: { L: 0.20, M: 176.8, S: 0.0410 }
-  };
+  // CDC 2000 statage.csv, boys, every half year from 8 to 20: [L, M, S]
+  var CDC = [
+    [0.4629, 127.8779, 0.0451], [0.4066, 130.7634, 0.0456], [0.4131, 133.5114, 0.0462], [0.4568, 136.122, 0.0468],
+    [0.5026, 138.6188, 0.0476], [0.519, 141.0554, 0.0482], [0.4918, 143.5205, 0.0489], [0.4387, 146.1381, 0.0494],
+    [0.4188, 149.0503, 0.0499], [0.5169, 152.3679, 0.0503], [0.7868, 156.087, 0.0503], [1.1956, 160.0212, 0.05],
+    [1.6358, 163.8384, 0.049], [1.9929, 167.2085, 0.0476], [2.1955, 169.9399, 0.046], [2.2289, 172.0094, 0.0445],
+    [2.1258, 173.5057, 0.0432], [1.9441, 174.5582, 0.0422], [1.7413, 175.2904, 0.0415], [1.5572, 175.8006, 0.041],
+    [1.4105, 176.1599, 0.0407], [1.3044, 176.417, 0.0405], [1.2338, 176.6045, 0.0404], [1.1907, 176.7438, 0.0404],
+    [1.1673, 176.8492, 0.0404]
+  ];
   var ADULT_M = 176.8, ADULT_SD = 7.2;
 
   function lmsAt(age) {
-    var a = Math.max(8, Math.min(20, age)), lo = Math.floor(a), hi = Math.min(20, lo + 1), f = a - lo;
+    var a = (Math.max(8, Math.min(20, age)) - 8) * 2, lo = Math.floor(a), hi = Math.min(CDC.length - 1, lo + 1), f = a - lo;
     var A = CDC[lo], B = CDC[hi];
-    return { L: A.L + (B.L - A.L) * f, M: A.M + (B.M - A.M) * f, S: A.S + (B.S - A.S) * f };
+    return { L: A[0] + (B[0] - A[0]) * f, M: A[1] + (B[1] - A[1]) * f, S: A[2] + (B[2] - A[2]) * f };
   }
   function normCdf(z) {
     var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989422804 * Math.exp(-z * z / 2);

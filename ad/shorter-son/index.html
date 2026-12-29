@@ -116,7 +116,7 @@ footer a{color:var(--ink-soft);}
     <p class="lede" id="lede">Smallest at tryouts. Front row of every class photo. You've been told to wait, and nobody has told you what you're waiting for. Most shorter boys are healthy. Some need a doctor to look closer. Find out which signs he has.</p>
     <p class="band-note" id="bandNote" style="display:none;"></p>
     <ul class="ticks">
-      <li>His percentile on the CDC growth chart for his exact age</li>
+      <li>His percentile on the CDC growth chart for his age</li>
       <li>The adult height range his family heights point to</li>
       <li>The signs pediatricians use to decide whether to look closer</li>
     </ul>
@@ -236,9 +236,8 @@ footer a{color:var(--ink-soft);}
   var PRICE = { A: 19 };
   var KIT_FORM = '9896325', KIT_KEY = '9JSd-76ZSveD4nbFfGu8ow';
 
-  var CDC = {8:[0.45,127.6,0.0461],9:[0.35,132.9,0.0463],10:[0.25,138.1,0.0468],11:[0.20,143.3,0.0479],
-    12:[0.20,149.1,0.0500],13:[0.20,156.0,0.0522],14:[0.20,163.2,0.0523],15:[0.20,169.0,0.0503],
-    16:[0.20,173.5,0.0472],17:[0.20,175.9,0.0448],18:[0.20,176.8,0.0433]};
+  /* CDC 2000 boys, middle of each year of age (same rows as tgp-ho.js) */
+  var CDC = {8:[0.4066,130.7634,0.0456], 9:[0.4568,136.122,0.0468], 10:[0.519,141.0554,0.0482], 11:[0.4387,146.1381,0.0494], 12:[0.5169,152.3679,0.0503], 13:[1.1956,160.0212,0.05], 14:[1.9929,167.2085,0.0476], 15:[2.2289,172.0094,0.0445], 16:[1.9441,174.5582,0.0422], 17:[1.5572,175.8006,0.041], 18:[1.3044,176.417,0.0405]};
 
   function $(id){ return document.getElementById(id); }
   var qs = new URLSearchParams(location.search);
@@ -301,7 +300,7 @@ footer a{color:var(--ink-soft);}
   function normCdf(z){ var t=1/(1+0.2316419*Math.abs(z)), d=0.3989422804*Math.exp(-z*z/2);
     var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0?1-p:p; }
   function zOf(cm, age){ var c = CDC[age]; return (Math.pow(cm/c[1], c[0]) - 1) / (c[0]*c[2]); }
-  function pctOf(cm, age){ var z = zOf(cm, age); return Math.max(0.1, Math.min(99.9, normCdf(z)*100)); }
+  function pctOf(cm, age){ var z = zOf(cm, age); return Math.max(0.5, Math.min(99.5, normCdf(z)*100)); }
   function ftin(cm){ var t = cm/2.54, f = Math.floor(t/12), i = Math.round((t - f*12)*2)/2; if (i >= 12) { f++; i = 0; } return f + '′' + (i % 1 ? i.toFixed(1) : i) + '″'; }
   function show(cm){ return metric ? Math.round(cm) + ' cm' : ftin(cm); }
   function ord(n){ var v = n % 100; if (v >= 11 && v <= 13) return 'th'; return ['th','st','nd','rd'][n % 10] || 'th'; }

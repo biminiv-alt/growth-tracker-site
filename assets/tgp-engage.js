@@ -4,9 +4,8 @@
 (function(){
   if (window.__tgpEngage) return; window.__tgpEngage = 1;
 
-  var CDC = {8:[0.45,127.6,0.0461],9:[0.35,132.9,0.0463],10:[0.25,138.1,0.0468],11:[0.20,143.3,0.0479],
-    12:[0.20,149.1,0.0500],13:[0.20,156.0,0.0522],14:[0.20,163.2,0.0523],15:[0.20,169.0,0.0503],
-    16:[0.20,173.5,0.0472],17:[0.20,175.9,0.0448],18:[0.20,176.8,0.0433]};
+  /* CDC 2000 boys, middle of each year of age (same rows as tgp-ho.js) */
+  var CDC = {8:[0.4066,130.7634,0.0456], 9:[0.4568,136.122,0.0468], 10:[0.519,141.0554,0.0482], 11:[0.4387,146.1381,0.0494], 12:[0.5169,152.3679,0.0503], 13:[1.1956,160.0212,0.05], 14:[1.9929,167.2085,0.0476], 15:[2.2289,172.0094,0.0445], 16:[1.9441,174.5582,0.0422], 17:[1.5572,175.8006,0.041], 18:[1.3044,176.417,0.0405]};
   var KEY = 'tgp_last_check';
   var path = location.pathname;
 
@@ -14,10 +13,10 @@
   function normCdf(z){ var t=1/(1+0.2316419*Math.abs(z)), d=0.3989422804*Math.exp(-z*z/2);
     var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0?1-p:p; }
   function pct(cm, age){ var c=CDC[age]; var z=(Math.pow(cm/c[1],c[0])-1)/(c[0]*c[2]);
-    return Math.max(0.1, Math.min(99.9, normCdf(z)*100)); }
+    return Math.max(0.5, Math.min(99.5, normCdf(z)*100)); }
   function ftin(cm){ var t=cm/2.54, f=Math.floor(t/12), i=Math.round((t-f*12)*2)/2; if(i>=12){f++;i=0;} return f+"'"+(i%1?i.toFixed(1):i)+'"'; }
   function ord(n){ var s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
-  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+  function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o && o.cm && CDC[o.age]) o.p=pct(o.cm,o.age); return o; }catch(e){ return null; } }
   function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
   function el(tag, attrs, html){ var e=document.createElement(tag); for(var k in (attrs||{})) e.setAttribute(k, attrs[k]); if(html!=null) e.innerHTML=html; return e; }
   function fmtDate(ts){ try{ return new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }catch(e){ return ''; } }
@@ -126,7 +125,7 @@
       if(q>=75) msg='He is taller than about '+pr+' of every 100 boys his age.';
       else if(q>=25) msg='He is right in the normal middle range for his age.';
       else if(q>=10) msg='He is on the shorter side, still well within the normal range.';
-      else if(q>=3) msg='He is shorter than most boys his age. That is very often a late bloomer, or a boy who is short like his family. The Growth Check adds both parents’ heights to tell which.';
+      else if(p>=3) msg='He is shorter than most boys his age. That is very often a late bloomer, or a boy who is short like his family. The Growth Check adds both parents’ heights to tell which.';
       else msg='He is below the 3rd percentile. That is worth mentioning to his pediatrician, especially if he has dropped percentiles over time.';
       var change='';
       if(prev && prev.age<=age && Date.now()-prev.t>45*86400000){
@@ -145,7 +144,7 @@
         '<a class="btn" data-tgpe="gc2" href="/growth-check/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_content='+encodeURIComponent(path)+'">Get his full Growth Summary</a>'+
         '<a class="btn2" data-tgpe-ho="1" href="/height-outlook/?age='+age+'&ft='+f+'&in='+i+'&utm_source=quick-check&utm_medium=onsite&utm_campaign=height-outlook&utm_content='+encodeURIComponent(path)+'">See his likely adult height range (no email)</a>'+
         links+'<div style="margin-top:.4rem">'+reminderHtml()+'</div>'+
-        '<p class="small">One measurement is a snapshot. The trend over 6 to 12 months tells you far more. Based on CDC growth charts. Not medical advice.</p>';
+        '<p class="small">One measurement is a snapshot. The trend over 6 to 12 months tells you far more. This counts him as '+age+'½, the middle of the year, so charts for his exact birthday can read a little higher. Based on CDC growth charts. Not medical advice.</p>';
       res.classList.add('on'); wireReminder(res);
       var ho=res.querySelector('[data-tgpe-ho]'); if(ho) ho.addEventListener('click',function(){ ev('quick_check_to_height_outlook',{page:path,age:age,percentile:pr}); });
       var gl=res.querySelectorAll('[data-tgpe]'); for(var k=0;k<gl.length;k++) gl[k].addEventListener('click',function(){ ev('quick_check_to_growth_check',{page:path,age:age}); });

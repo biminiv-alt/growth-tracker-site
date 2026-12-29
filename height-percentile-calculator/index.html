@@ -297,7 +297,7 @@ fbq('init', '1284057693733197');fbq('track', 'PageView');
         <span>5th</span><span>25th</span><span>50th</span><span>75th</span><span>95th</span>
       </div>
 
-      <h3>Reference: percentiles for boys at age <span id="rAge"></span></h3>
+      <h3>Reference: percentiles for boys at age <span id="rAge"></span>&frac12;, the middle of the year</h3>
       <table class="pct-table">
         <thead>
           <tr><th>Percentile</th><th>Height</th></tr>
@@ -321,7 +321,7 @@ fbq('init', '1284057693733197');fbq('track', 'PageView');
   <p>This calculator uses the <strong>CDC 2000 Growth Charts</strong>, the official U.S. clinical reference for children's growth. Specifically, it uses the "stature-for-age" LMS parameters (L, M, S values) that pediatricians and endocrinologists use to compute z-scores and percentiles.</p>
 
   <div class="source-note">
-    <strong>Data source:</strong> National Center for Health Statistics, CDC 2000 Growth Charts, stature-for-age for boys 2-20 years. Calculation uses the Cole-Green LMS method: <em>Z = ((height ÷ M)<sup>L</sup> − 1) ÷ (L × S)</em>, converted to percentile via the standard normal distribution.
+    <strong>Data source:</strong> National Center for Health Statistics, CDC 2000 Growth Charts, stature-for-age for boys 2-20 years. Calculation uses the Cole-Green LMS method: <em>Z = ((height ÷ M)<sup>L</sup> − 1) ÷ (L × S)</em>, converted to percentile via the standard normal distribution. It uses the middle of the year of his age (12&frac12; for a 12-year-old), so charts for his exact birthday can read a little higher.
   </div>
 
   <h3>What a percentile actually means</h3>
@@ -370,16 +370,24 @@ fbq('init', '1284057693733197');fbq('track', 'PageView');
 </main>
 
 <script>
-const CDC = {
-  2:{L:1.05,M:87.8,S:0.0421}, 3:{L:1.00,M:95.5,S:0.0417},
-  4:{L:0.95,M:102.8,S:0.0431}, 5:{L:0.85,M:109.6,S:0.0446},
-  6:{L:0.75,M:116.0,S:0.0455}, 7:{L:0.60,M:121.9,S:0.0459},
-  8:{L:0.45,M:127.6,S:0.0461}, 9:{L:0.35,M:132.9,S:0.0463},
-  10:{L:0.25,M:138.1,S:0.0468}, 11:{L:0.20,M:143.3,S:0.0479},
-  12:{L:0.20,M:149.1,S:0.0500}, 13:{L:0.20,M:156.0,S:0.0522},
-  14:{L:0.20,M:163.2,S:0.0523}, 15:{L:0.20,M:169.0,S:0.0503},
-  16:{L:0.20,M:173.5,S:0.0472}, 17:{L:0.20,M:175.9,S:0.0448},
-  18:{L:0.20,M:176.8,S:0.0433}
+const CDC = { // middle of each year of age, same rows as /assets/tgp-ho.js
+  2:{L:0.2306,M:90.9808,S:0.041},
+  3:{L:0.2746,M:98.7008,S:0.0408},
+  4:{L:1.1145,M:105.6037,S:0.0419},
+  5:{L:1.2606,M:112.1593,S:0.0431},
+  6:{L:0.9714,M:118.6008,S:0.044},
+  7:{L:0.5891,M:124.871,S:0.0447},
+  8:{L:0.4066,M:130.7634,S:0.0456},
+  9:{L:0.4568,M:136.122,S:0.0468},
+  10:{L:0.519,M:141.0554,S:0.0482},
+  11:{L:0.4387,M:146.1381,S:0.0494},
+  12:{L:0.5169,M:152.3679,S:0.0503},
+  13:{L:1.1956,M:160.0212,S:0.05},
+  14:{L:1.9929,M:167.2085,S:0.0476},
+  15:{L:2.2289,M:172.0094,S:0.0445},
+  16:{L:1.9441,M:174.5582,S:0.0422},
+  17:{L:1.5572,M:175.8006,S:0.041},
+  18:{L:1.3044,M:176.417,S:0.0405}
 };
 
 function normCdf(z) {
@@ -390,7 +398,7 @@ function normCdf(z) {
 }
 function pctFromLMS(x, L, M, S) {
   const z = L===0 ? Math.log(x/M)/S : (Math.pow(x/M, L) - 1) / (L*S);
-  return Math.max(0.1, Math.min(99.9, normCdf(z) * 100));
+  return Math.max(0.5, Math.min(99.5, normCdf(z) * 100));
 }
 // Inverse: given percentile, return height
 function heightFromPct(pct, L, M, S) {

@@ -78,7 +78,7 @@ gtag('js', new Date()); gtag('config', 'G-FLQ59P8X51', window.tgpPageLocation ? 
 
   <div class="calc-card">
     <h3>Where does your son fall?</h3>
-    <p style="font-size:0.95rem; color:var(--ink-soft);">Enter his current height. See his percentile against CDC data for 8-year-old boys.</p>
+    <p style="font-size:0.95rem; color:var(--ink-soft);">Enter his current height. See his percentile against CDC data for 8-year-old boys, at the middle of the year (8&frac12;).</p>
     <div class="row">
       <input type="number" id="ftIn" inputmode="numeric" min="3" max="7" placeholder="Feet" aria-label="Feet" />
       <span class="unit-label">ft</span>
@@ -116,7 +116,7 @@ gtag('js', new Date()); gtag('config', 'G-FLQ59P8X51', window.tgpPageLocation ? 
 <script src="/assets/tgp-offer.js?v=3" defer></script>
 <!-- /tgp-offer-v1 -->
   <h2>Is my 8-year-old short? Height lookup</h2>
-  <p>Find his height below to see roughly where it falls at his 8th birthday on CDC 2000 growth charts. Percentiles are rounded; a few months either side of his birthday shifts them, especially between 12 and 15. The free Height Outlook check uses the middle of the year (8&frac12;), so for the same height it reads a few points lower than this table.</p>
+  <p>Find his height below to see roughly where it falls at his 8th birthday on CDC 2000 growth charts. Percentiles are rounded; a few months either side of his birthday shifts them, especially between 12 and 15. The calculator above and the free Height Outlook check use the middle of the year (8&frac12;), so for the same height they read a few points lower than this table.</p>
   <table>
     <thead><tr><th>Height</th><th>Percentile at 8</th><th>What that means</th></tr></thead>
     <tbody>
@@ -175,7 +175,7 @@ gtag('js', new Date()); gtag('config', 'G-FLQ59P8X51', window.tgpPageLocation ? 
 <section style="margin:2.5rem 0 1.5rem;padding:1.25rem;background:#f0ede4;border-left:3px solid #b8935a;border-radius:2px;"><h3 style="font-family:Inter,sans-serif;font-weight:600;color:#1a2e26;font-size:1rem;margin-bottom:0.75rem;">Sources &amp; further reading</h3><ul style="margin:0 0 0 1.25rem;color:#4a5d55;font-size:0.95rem;"><li><a href="https://www.cdc.gov/growthcharts/cdc_charts.htm" rel="noopener">CDC 2000 Growth Charts</a></li><li><a href="https://www.healthychildren.org/English/health-issues/conditions/growth/Pages/default.aspx" rel="noopener">American Academy of Pediatrics: Growth</a></li><li><a href="https://www.nichd.nih.gov/health/topics/growth" rel="noopener">NIH-NICHD Growth</a></li><li><a href="https://medlineplus.gov/ency/article/002456.htm" rel="noopener">MedlinePlus: Growth Charts</a></li></ul></section></main>
 
 <script>
-const CDC = { L: 0.4553, M: 128.12, S: 0.04513 };
+const CDC = { L: 0.4066, M: 130.7634, S: 0.0456 }; // CDC, middle of the year
 function normCdf(z) {
   const t = 1 / (1 + 0.2316419 * Math.abs(z));
   const d = 0.3989422804 * Math.exp(-z*z/2);
@@ -189,7 +189,7 @@ document.getElementById('calcBtn').addEventListener('click', () => {
   const cm = (ft * 12 + inches) * 2.54;
   const {L, M, S} = CDC;
   const z = (Math.pow(cm/M, L) - 1) / (L*S);
-  const pct = Math.max(0.1, Math.min(99.9, normCdf(z) * 100));
+  const pct = Math.max(0.5, Math.min(99.5, normCdf(z) * 100));
   const r = Math.round(pct);
   document.getElementById('rPct').textContent = r;
   let desc;
