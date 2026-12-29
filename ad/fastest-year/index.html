@@ -277,7 +277,7 @@ a{color:var(--green)}
     } else if (o.verdict === 'short_on_track') {
       $('payHead').textContent = 'Is he a late bloomer? Here’s exactly what to look for.';
     } else { $('payHead').textContent = 'Know what to watch for next, before you’re worried about it.'; }
-    if (o.verdict !== 'watch_low' && o.verdict !== 'watch_gap') $('payHead').textContent = '8 signs his big year is coming. Check him against them tonight.';
+    if (o.verdict !== 'watch_low' && o.verdict !== 'watch_gap' && o.age <= 15) $('payHead').textContent = '8 signs his big year is coming. Check him against them tonight.';
     try { $('peekChart').innerHTML = H.chartSvg(o); } catch(x){ $('peekChart').style.display = 'none'; }
     var AGE = o.age <= 10 ? ['What to expect from 8 to 10','Before puberty, boys grow a steady 2 to 2.5 inches a year. Differences between friends at this age are mostly family genes and timing, and they shift a lot once puberty starts.']
       : o.age <= 13 ? ['What to expect from 11 to 13','This is when height gaps between boys look biggest. Early starters shoot up first, and late starters can look small for a few years even though they’re growing normally.']
