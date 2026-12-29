@@ -62,7 +62,7 @@
   var VERDICT = {
     on_track: { label: 'He’s in the normal range', tone: 'good',
       text: function () { return 'If he looks small next to his friends, they may just have hit their growth spurt first.'; } },
-    short_on_track: { label: 'Short today, and right where your family’s heights put him', tone: 'good',
+    short_on_track: { label: 'Short today, but still in your family’s ballpark', tone: 'good',
       text: function (o) { return o.hasFam ? 'That’s common, and it usually means a normal adult height for your family. What would change that is falling off his line. You’ll only catch it if you’re measuring.' : 'He is on the shorter side for his age. Without both parents’ heights we can’t tell if that fits your family; the trend over the next 6 to 12 months will tell you more.'; } },
     watch_gap: { label: 'Shorter than your family predicts', tone: 'watch',
       text: function () { return 'His height today sits well below what your two heights point to. A late bloomer looks exactly like this. So does a boy who needs a closer look. Don’t guess which one he is. Measure him again in 3 months and put both numbers in front of his doctor.'; } },
@@ -101,12 +101,15 @@
       var px = X(o.age + 0.5), py = Y(o.cm);
       if (o.low && o.high) {
         var bx = X(20) - 26;
-        s.push('<line x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + (bx + 8).toFixed(1) + '" y2="' + Y(o.center).toFixed(1) + '" stroke="#8a6b3d" stroke-width="1.2" stroke-dasharray="4 4"/>');
+        // dashed path follows the shape of the CDC curves, easing from his line today to the middle of his range
+        var a0 = o.age + 0.5, a1 = 19.5, z1 = zFor(o.center, a1), dd = 'M' + px.toFixed(1) + ',' + py.toFixed(1);
+        for (var g = a0 + 0.25; g < a1; g += 0.25) dd += 'L' + X(g).toFixed(1) + ',' + Y(cmAtZ(o.z + (z1 - o.z) * (g - a0) / (a1 - a0), g)).toFixed(1);
+        s.push('<path d="' + dd + 'L' + (bx + 8).toFixed(1) + ',' + Y(o.center).toFixed(1) + '" fill="none" stroke="#8a6b3d" stroke-width="1.6" stroke-dasharray="5 4"/>');
         s.push('<rect x="' + bx.toFixed(1) + '" y="' + Y(o.high).toFixed(1) + '" width="16" height="' + (Y(o.low) - Y(o.high)).toFixed(1) + '" rx="4" fill="#b8935a" fill-opacity="0.45" stroke="#8a6b3d" stroke-width="1"/>');
-        s.push('<text x="' + (bx - 4).toFixed(1) + '" y="' + (Y(o.high) - 6).toFixed(1) + '" font-size="11" font-weight="600" fill="#8a6b3d" text-anchor="middle">Likely adult range</text>');
+        s.push('<text x="' + (bx + 16).toFixed(1) + '" y="' + (Y(o.low) + 15).toFixed(1) + '" font-size="11.5" font-weight="700" fill="#8a6b3d" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="end">Likely adult range</text>');
       }
       s.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="6.5" fill="#b8935a" stroke="#fff" stroke-width="2"/>');
-      if (opts.label !== false) s.push('<text x="' + (px + 10).toFixed(1) + '" y="' + (py - 10).toFixed(1) + '" font-size="12" font-weight="600" fill="#1a2e26">Today: ' + ftIn(o.cm) + '</text>');
+      if (opts.label !== false) s.push('<text x="' + (px + 10).toFixed(1) + '" y="' + (py + 20).toFixed(1) + '" font-size="12.5" font-weight="700" fill="#1a2e26" stroke="#fff" stroke-width="3" paint-order="stroke">Today: ' + ftIn(o.cm) + '</text>');
     }
     s.push('</svg>');
     return s.join('');

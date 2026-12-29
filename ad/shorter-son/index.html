@@ -274,7 +274,7 @@ footer a{color:var(--ink-soft);}
   };
   if (BN[band]) { $('bandNote').textContent = BN[band]; $('bandNote').style.display = ''; $('eyebrow').textContent = 'For parents of boys ' + band.replace('-', ' to '); }
 
-  ev('lp_view'); fb('trackCustom', 'OfferTestView', base);
+  ev('lp_view'); fb('track', 'ViewContent', { content_name: 'ad-shorter-son' });
 
   // ---- Form ----
   var ageSel = $('age');
@@ -348,7 +348,7 @@ footer a{color:var(--ink-soft);}
     $('result').style.display = 'block';
     try { localStorage.setItem('tgp_last_check', JSON.stringify({age: age, cm: Math.round(kid*10)/10, p: Math.round(p*10)/10, t: Date.now()})); } catch(e){}
     ev('lp_check_complete', { age: age, pct_band: pctBand(p), has_family: last.has_family ? 1 : 0 });
-    fb('trackCustom', 'OfferTestCheck', { pct_band: pctBand(p), angle: angle, band: band });
+    fb('trackCustom', 'FreeCheckDone', { angle: angle });
     setTimeout(function(){ $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
   });
 

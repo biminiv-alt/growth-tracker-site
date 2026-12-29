@@ -272,13 +272,13 @@ label.q{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
   </div>
 </main>
 
-<script src="/assets/tgp-ho.js?v=3"></script>
+<script src="/assets/tgp-ho.js?v=4"></script>
 <script>
 (function(){
   var H = window.TGPHO, $ = function(id){ return document.getElementById(id); };
   var q = new URLSearchParams(location.search), fromGumroad = q.get('from') === 'gumroad';
   H.ev('ho_report_open', { from: q.get('from') || 'direct' });
-  if (fromGumroad) { try { if (!localStorage.getItem('tgp_ho_bought')) { localStorage.setItem('tgp_ho_bought', String(Date.now())); H.ev('ho_purchase', { value: 19, currency: 'USD' }); try { if (typeof fbq === 'function') fbq('track', 'Purchase', { value: 19, currency: 'USD', content_name: 'Height Outlook' }); } catch(e){} } } catch(e){} }
+  if (fromGumroad) { try { if (!localStorage.getItem('tgp_ho_bought')) { localStorage.setItem('tgp_ho_bought', String(Date.now())); H.ev('ho_purchase', { value: 19, currency: 'USD', angle: localStorage.getItem('tgp_ho_angle') || 'site' }); try { if (typeof fbq === 'function') fbq('track', 'Purchase', { value: 19, currency: 'USD', content_name: 'Height Outlook' }); } catch(e){} } } catch(e){} }
 
   var es = $('eAge'); for (var a = 8; a <= 18; a++) { var o = document.createElement('option'); o.value = a; o.textContent = a + ' years old'; es.appendChild(o); }
   function ft(f,i,mn,mx){ var x = parseFloat($(f).value), y = parseFloat($(i).value) || 0; if (!x && !$(i).value) return null; if (!(x >= mn && x <= mx) || y < 0 || y >= 12) return NaN; return (x*12+y)*2.54; }
